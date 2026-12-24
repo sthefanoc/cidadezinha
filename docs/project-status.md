@@ -1,8 +1,8 @@
 # Cidadezinha project status
 
-## M-1 governance integrated on staging
+## M-1 historical integration
 
-Checkpoint before promotion. Refresh [issues](https://github.com/sthefanoc/cidadezinha/issues),
+Historical snapshot before promotion. Refresh [issues](https://github.com/sthefanoc/cidadezinha/issues),
 [pull requests](https://github.com/sthefanoc/cidadezinha/pulls) and
 [checks](https://github.com/sthefanoc/cidadezinha/actions) before dispatch.
 GitHub is authoritative for current issue state.
@@ -39,13 +39,26 @@ remaining work maps to the following issue numbers.
 | M4 | CZ-024–027 | #29–32 |
 | M5 | CZ-028–029 | #33–34 |
 
-1. Review this checkpoint and verify the frozen M-1 candidate independently.
-   Promote through a dedicated branch and PR. Verify production before recording
-   promotion. Keep workspace changes out of the candidate.
-2. [CZ-004 #7](https://github.com/sthefanoc/cidadezinha/issues/7) workspace
-   work has started. Check its branch and review status before reassignment.
-   Service, storage, languages and CI depend on workspace contracts. No
-   implementation has reached this staging snapshot.
-3. Validate a clean install and production builds before accepting #7.
-   Unblock #8–11 as their dependencies land. Later milestone exits depend on
-   their predecessors and the evidence specified in the roadmap.
+## M0 foundation integrated on staging
+
+Production at `3813cb2025b8c43aee7714dc083a5aee73b4e44c` includes M-1 via
+[PR #37](https://github.com/sthefanoc/cidadezinha/pull/37). Staging at
+`277aac6de4747d18a2c12082596a76c9454f9722` includes these independent approvals.
+
+| Scope | Review | Approved head | Merge |
+| --- | --- | --- | --- |
+| Workspace #7 and checks #11 | [PR #36](https://github.com/sthefanoc/cidadezinha/pull/36#issuecomment-8041379412) | `71b68db1edf4cc0462fe292822b368de831ac02e` | `260b79d1569cb762679eeab805ab9cc1f045b721` |
+| Languages #10 | [PR #38](https://github.com/sthefanoc/cidadezinha/pull/38#issuecomment-8041460949) | `ac0dab52eb3f6fe053ffa6059f47fb63c4098e95` | `56bd03ff40cb64dfffbbc3b43c9168bbf79950a5` |
+| Storage #9 | [PR #40](https://github.com/sthefanoc/cidadezinha/pull/40#issuecomment-8041462371) | `b86188ccc57c8d5e0e2be958ef7bc91f937a3b24` | `4efb1e1557c2c24422b1abbd532d895f4201fd4e` |
+| Service #8 and checks #11 | [PR #39](https://github.com/sthefanoc/cidadezinha/pull/39#issuecomment-8041515618) | `90e9ed3bb6611d2a6cfa2a221a4a8b9c48d1590e` | `277aac6de4747d18a2c12082596a76c9454f9722` |
+
+[Staging CI](https://github.com/sthefanoc/cidadezinha/actions/runs/51637404232)
+passed, including isolated PostgreSQL migration and constraints. Independent
+fresh-clone QA reported eight Node tests, two Chromium tests and the audit
+passing. No live deployment or human playtest is verified.
+
+1. Complete #11 checkpoint review and verify the integrated commit before
+   freezing M0 for independent promotion review. Keep M1 changes separate.
+2. M1 identity and access (#12–13) are active on `feat/cz-009-room-access`.
+   Reconcile branches before assigning lobby and chat (#14–15). Verify real
+   sessions and room isolation before relying on guest-specific state.

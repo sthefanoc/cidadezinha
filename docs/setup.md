@@ -15,17 +15,19 @@ The aggregate command runs Biome format and lint checks, strict TypeScript proje
 the Vite production build, Node tests and dependency tree validation. Audit needs registry access.
 Use `npm run format -- --write` for code formatting. Check Markdown links and whitespace separately.
 Server and library output lives in each package's `dist`. The client build in `apps/web/dist`
-contains only a title screen at this checkpoint. For local preview run
-`npm exec -w apps/web -- vite preview` and open the printed local address.
+renders the bilingual bakery sample. Use the same-origin service below to verify both probes.
 
 The build needs no credentials. The service calls `readEnvironment(process.env)` before
 listening. Copy `.env.example` to an ignored root `.env` for local use and pass it to Node with
 `--env-file=.env`. Set DATABASE_URL to a disposable PostgreSQL database and PORT to 1–65535
 (default 3000). Keep test data separate and never expose server settings to Vite.
 
-## Remaining foundation work
+## Storage and language checks
 
-CZ-006 through CZ-008 must document database migrations, PostgreSQL version, language switching and subsequent checks.
+Follow the [PostgreSQL 17 setup](../db/README.md) to create a fresh database,
+apply the migration and run constraints against a disposable container.
+Switch between English and Português on the [sample card](languages.md).
+Reload to verify that the saved language overrides the browser preference.
 
 ## Same-origin service
 
@@ -49,5 +51,5 @@ to a build that reads every active snapshot. Record recovery commands and execut
 
 The GitHub Actions job `check` runs the workspace commands above on pull requests
 to staging and production and on pushes to both branches. It uses read-only repository
-access and no production secrets. Extend the job with locale, disposable
-PostgreSQL and additional browser checks as those capabilities land.
+access and no production secrets. It verifies locale and protocol behavior, migrates an isolated
+PostgreSQL 17 instance, tests constraints and runs both Chromium checks.
