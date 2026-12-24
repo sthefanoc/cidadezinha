@@ -1,32 +1,33 @@
 # Development setup
 
-## Governance bootstrap
+## Workspace foundation
 
-At the initial governance checkpoint the repository contains documents only.
-Use Git and an authorized GitHub account. In a fresh directory run
+Clone staging in an isolated directory. Use Node.js 24.22.3 (see `.nvmrc`) and npm 11.19.1.
+From the repository root run
 
 ```sh
-git clone --branch staging https://github.com/sthefanoc/cidadezinha.git
-cd cidadezinha
-git status --short --branch
-git rev-parse HEAD
-git ls-files
+npm ci
+npm run check
+npm audit --audit-level=high
 ```
 
-Expect a clean staging checkout tracking origin/staging. Compare the SHA against the assigned base before editing.
-Use a separate checkout or worktree per worker. See [testing](testing.md) for documentation checks.
-There is no application start command or database migration at this checkpoint.
+The aggregate command runs Biome format and lint checks, strict TypeScript project builds,
+the Vite production build, Node tests and dependency tree validation. Audit needs registry access.
+Use `npm run format -- --write` for code formatting. Check Markdown links and whitespace separately.
+Server and library output lives in each package's `dist`. The client build in `apps/web/dist`
+contains only a title screen at this checkpoint. For local preview run
+`npm exec -w apps/web -- vite preview` and open the printed local address.
 
-## Foundation handoff
+The build needs no credentials. The service must call `readEnvironment(process.env)` before
+listening. Copy `.env.example` to an ignored root `.env` for local use and pass it to Node with
+`--env-file=.env`. Set DATABASE_URL to a disposable PostgreSQL database and PORT to 1–65535
+(default 3000). Keep test data separate and never expose server settings to Vite.
 
-M0 must replace this section with tested commands from a clean checkout. Pin a supported Node.js runtime
-and package manager, commit its lockfile and document the PostgreSQL version and Playwright browser installation.
-Provide a safe example environment and validate configuration at startup. Use separate disposable development
-and test databases. Keep local credentials outside Git and production secrets in the authorized environment.
+## Remaining foundation work
 
-Document locked installation, empty database creation, migration, local startup, URL and health probe,
-bilingual sample rendering, aggregate checks, production build and production-mode startup. Verify the
-[service boundaries](architecture.md) under the same origin. Record supported versions and actual outcomes.
+CZ-005 through CZ-008 must document actual service startup and health probes, migrations,
+PostgreSQL version, browser installation, language switching and CI as they land.
+No service listener, database migration or playable game ships with CZ-004.
 
 Before deployment, back up PostgreSQL and rehearse restoration to an isolated staging database. Verify active
 snapshots and pinned rules after restore. Apply compatible migrations before service changes. Roll back only

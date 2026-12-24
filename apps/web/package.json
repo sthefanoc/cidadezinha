@@ -1,0 +1,24 @@
+{
+  "name": "@cidadezinha/web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@cidadezinha/content": "0.0.0",
+    "@cidadezinha/protocol": "0.0.0",
+    "i18next": "27.2.16",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "socket.io-client": "4.8.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.6"
+  }
+}
