@@ -23,7 +23,7 @@ These numbers are hypotheses. Version them together and pin each match to its st
 - **Business.** In that same order reveal the active role, grant two coins and draw one card. Optionally use the power once before building. Build at most one card by paying its cost, then end the turn. No duplicate design in one neighborhood. Passing is always legal.
 - **Council.** Each player secretly commits zero or one coin to a shared project. Reveal together and spend contributions. If a strict majority contributes, each contributor gains two prestige and everyone gains one coin. Promises in chat are unenforced.
 - **Night.** Each operating commerce building pays one coin. Each operating underworld business pays two and adds one evidence to its owner. Resolve event bonuses, then remove each complete set of three evidence for a permanent two-point scandal penalty. Expire round effects and return roles.
-- **Final score.** After night six add printed building prestige, council points and one point per distinct category, then subtract penalties. Coins have no tie-breaking value. Example with eight printed points, two council points, three categories and one scandal gives eleven.
+- **Final score.** After night six add printed building prestige, council points, role prestige (including Journalist bonuses) and one point per distinct category, then subtract penalties. Coins have no tie-breaking value. Example with eight printed points, two council points, three categories and one scandal gives eleven.
 
 ### Role catalog for playtesting
 
