@@ -32,3 +32,10 @@ No service listener, database migration or playable game ships with CZ-004.
 Before deployment, back up PostgreSQL and rehearse restoration to an isolated staging database. Verify active
 snapshots and pinned rules after restore. Apply compatible migrations before service changes. Roll back only
 to a build that reads every active snapshot. Record recovery commands and execution evidence in the release guide.
+
+## Continuous integration
+
+The GitHub Actions job `check` runs the workspace commands above on pull requests
+to staging and production and on pushes to both branches. It uses read-only repository
+access and no production secrets. Extend the job with protocol, locale, disposable
+PostgreSQL and browser checks as those capabilities land.
