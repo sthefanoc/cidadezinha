@@ -20,8 +20,17 @@ export const roomAuth = z.strictObject({ roomId: z.uuid() });
 export const roomJoined = roomAuth.extend({ guestId: z.uuid() });
 export const roomCreated = roomJoined.extend({ inviteToken });
 export const inviteRotated = z.strictObject({ inviteToken });
+export const presetRequest = z.strictObject({
+  preset: z.enum(["standard", "tutorial"]),
+});
+export const readyRequest = z.strictObject({ ready: z.boolean() });
+export const startRequest = z.strictObject({});
 export const roomView = roomJoined.extend({
   hostId: z.uuid(),
+  expiresAt: z.iso.datetime(),
+  match: presetRequest
+    .extend({ id: z.uuid(), status: z.enum(["lobby", "active", "paused"]) })
+    .nullable(),
   members: z
     .array(
       z.strictObject({
@@ -29,6 +38,7 @@ export const roomView = roomJoined.extend({
         nickname,
         seat: z.int().min(1).max(8),
         ready: z.boolean(),
+        connected: z.boolean(),
       }),
     )
     .max(8),

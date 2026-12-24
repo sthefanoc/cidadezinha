@@ -1,3 +1,4 @@
+import { configure, connected, hostRecovery } from "./lobby.js";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Pool, PoolClient } from "pg";
@@ -49,9 +50,12 @@ export async function memberView(
   db: Pool | PoolClient,
   roomId: string,
   hash: string,
+  io: Server,
 ) {
   const result = await db.query(
     `SELECT r.id AS "roomId", r.host_id AS "hostId", g.id AS "guestId",
+ r.last_activity+interval '30 days' AS "expiresAt",
+ (SELECT json_build_object('id',id,'preset',private_state->>'preset','status',status) FROM matches WHERE room_id=r.id AND status IN ('lobby','active','paused')) AS match,
  (SELECT json_agg(json_build_object('guestId',guest_id,'nickname',nickname,'seat',seat,'ready',ready) ORDER BY seat)
  FROM members WHERE room_id=r.id) AS members
  FROM rooms r JOIN members m ON m.room_id=r.id JOIN guests g ON m.guest_id=g.id
@@ -59,7 +63,10 @@ export async function memberView(
     [roomId, hash],
   );
   if (!result.rowCount) throw new Failure();
-  return roomView.parse(result.rows[0]);
+  const row = result.rows[0];
+  const online = connected(io, roomId);
+  for (const m of row.members) m.connected = online.includes(m.guestId);
+  return roomView.parse({ ...row, expiresAt: row.expiresAt.toISOString() });
 }
 
 async function enter(
@@ -172,17 +179,26 @@ export function access(pool: Pool, origin: string, io: Server) {
       const key = secret(socket.request);
       if (!key) throw new Failure();
       const hash = digest(key);
-      const view = await memberView(pool, roomId, hash);
+      const view = await memberView(pool, roomId, hash, io);
       socket.data = { roomId, hash, guestId: view.guestId };
       next();
     } catch {
       next(new Error("UNAVAILABLE"));
     }
   });
+  function broadcast(roomId: string) {
+    for (const id of io.sockets.adapter.rooms.get(roomId) ?? []) {
+      const socket = io.sockets.sockets.get(id);
+      if (socket) void refresh(socket);
+    }
+  }
+  const observe = hostRecovery(pool, io, broadcast);
   async function refresh(socket: import("socket.io").Socket) {
     const { roomId, hash } = socket.data;
     try {
-      socket.emit("room:view", await memberView(pool, roomId, hash));
+      const view = await memberView(pool, roomId, hash, io);
+      observe(roomId, view.hostId);
+      socket.emit("room:view", view);
     } catch {
       socket.disconnect(true);
     }
@@ -190,7 +206,8 @@ export function access(pool: Pool, origin: string, io: Server) {
   io.on("connection", (socket) => {
     if (socket.data.roomId) {
       void socket.join(socket.data.roomId);
-      void refresh(socket);
+      broadcast(socket.data.roomId);
+      socket.on("disconnect", () => broadcast(socket.data.roomId));
     }
   });
 
@@ -200,13 +217,16 @@ export function access(pool: Pool, origin: string, io: Server) {
     try {
       const url = req.url ?? "";
       const existing = secret(req);
-      const route = /^\/api\/rooms\/([^/]+)(?:\/(invite|revoke))?$/.exec(url);
+      const route =
+        /^\/api\/rooms\/([^/]+)(?:\/(invite|revoke|match|preset|ready|start))?$/.exec(
+          url,
+        );
       if (req.method === "GET" && route && !route[2]) {
         if (!existing || !roomAuth.safeParse({ roomId: route[1] }).success)
           throw new Failure();
         res.end(
           JSON.stringify(
-            await memberView(pool, String(route[1]), digest(existing)),
+            await memberView(pool, String(route[1]), digest(existing), io),
           ),
         );
         return;
@@ -235,25 +255,42 @@ export function access(pool: Pool, origin: string, io: Server) {
             !roomAuth.safeParse({ roomId: route[1] }).success
           )
             throw new Failure();
-          if (
-            !body ||
-            typeof body !== "object" ||
-            Array.isArray(body) ||
-            Object.keys(body).length
-          )
-            throw invalid();
-          const token =
-            route[2] === "invite"
-              ? randomBytes(16).toString("base64url")
-              : null;
-          const result = await db.query(
-            `UPDATE rooms r SET invite_hash=$1,last_activity=now() FROM guests g
+          if (route[2] !== "invite" && route[2] !== "revoke") {
+            const roomId = String(route[1]);
+            if (
+              !(await configure(
+                db,
+                io,
+                roomId,
+                digest(existing),
+                route[2],
+                body,
+              ))
+            )
+              throw new Failure();
+            updated = roomId;
+            response = { status: "ok" };
+          } else {
+            if (
+              !body ||
+              typeof body !== "object" ||
+              Array.isArray(body) ||
+              Object.keys(body).length
+            )
+              throw invalid();
+            const token =
+              route[2] === "invite"
+                ? randomBytes(16).toString("base64url")
+                : null;
+            const result = await db.query(
+              `UPDATE rooms r SET invite_hash=$1,last_activity=now() FROM guests g
  WHERE r.id=$2 AND r.host_id=g.id AND g.secret_hash=$3 AND g.expires_at>now() AND r.status='lobby'
  AND r.last_activity>now()-interval '30 days'`,
-            [token ? digest(token) : null, route[1], digest(existing)],
-          );
-          if (!result.rowCount) throw new Failure();
-          response = token ? { inviteToken: token } : { status: "ok" };
+              [token ? digest(token) : null, route[1], digest(existing)],
+            );
+            if (!result.rowCount) throw new Failure();
+            response = token ? { inviteToken: token } : { status: "ok" };
+          }
         }
         await db.query("COMMIT");
         if (key)
@@ -265,11 +302,7 @@ export function access(pool: Pool, origin: string, io: Server) {
               "; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=2592000",
           );
         res.end(JSON.stringify(response));
-        if (updated)
-          for (const id of io.sockets.adapter.rooms.get(updated) ?? []) {
-            const socket = io.sockets.sockets.get(id);
-            if (socket) void refresh(socket);
-          }
+        if (updated) broadcast(updated);
       } catch (e) {
         await db.query("ROLLBACK");
         throw e;
