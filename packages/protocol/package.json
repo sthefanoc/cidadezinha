@@ -1,0 +1,10 @@
+{
+  "name": "@cidadezinha/protocol",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": "./dist/index.js",
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}
