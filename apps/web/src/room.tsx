@@ -1,6 +1,8 @@
 import type { TFunction } from "i18next";
 import { useEffect, useState } from "react";
-import { io } from "socket.io-client";
+import { Lobby } from "./lobby.js";
+import { Chat } from "./chat.js";
+import { io, type Socket } from "socket.io-client";
 import {
   roomCreated,
   roomJoined,
@@ -180,6 +182,7 @@ export function RoomEntry({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
+  const [channel, setChannel] = useState<Socket | null>(null);
   const [online, setOnline] = useState(false);
   useEffect(() => {
     onInside(roomId !== null);
@@ -208,6 +211,7 @@ export function RoomEntry({
         const current = roomView.parse(data);
         if (current.roomId !== roomId) throw new RequestFailure("unavailable");
         setView(current);
+        setChannel(socket);
         socket.connect();
       })
       .catch((e) => {
@@ -311,6 +315,15 @@ export function RoomEntry({
                   {member.seat}
                 </span>
                 <bdi className="font-bold wrap-anywhere">{member.nickname}</bdi>
+                <span className="text-sm">
+                  {t(
+                    !member.connected
+                      ? "offline"
+                      : member.ready
+                        ? "ready"
+                        : "online",
+                  )}
+                </span>
                 {member.guestId === view.hostId && <span>{t("host")}</span>}
                 {member.guestId === view.guestId && <span>({t("you")})</span>}
               </li>
@@ -328,14 +341,24 @@ export function RoomEntry({
               </button>
             </div>
           )}
-          {view.hostId === view.guestId && (
-            <InviteControls
-              t={t}
-              id={roomId}
-              token={token}
-              setToken={setToken}
-            />
+          {channel && (
+            <Chat socket={channel} guest={view.guestId} t={t} online={online} />
           )}
+          <Lobby
+            t={t}
+            view={view}
+            online={online}
+            post={(path, body) => request(`${roomPath(roomId)}/${path}`, body)}
+          />
+          {view.hostId === view.guestId &&
+            (!view.match || view.match.status === "lobby") && (
+              <InviteControls
+                t={t}
+                id={roomId}
+                token={token}
+                setToken={setToken}
+              />
+            )}
         </>
       ) : error ? (
         <>
