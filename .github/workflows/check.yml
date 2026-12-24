@@ -10,6 +10,15 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: cidadezinha_test
+          POSTGRES_PASSWORD: ci_only
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cidadezinha_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v6
         with:
@@ -20,4 +29,10 @@ jobs:
       - run: npm install --global npm@11.19.1
       - run: npm ci
       - run: npm run check
+      - name: Migrate empty PostgreSQL and verify constraints
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d cidadezinha_test < db/migrations/001_foundation.sql
+          docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d cidadezinha_test < db/test.sql
       - run: npm audit --audit-level=high
