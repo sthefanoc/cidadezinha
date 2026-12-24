@@ -9,6 +9,7 @@ import i18next from "i18next";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
+import { RoomEntry } from "./room.js";
 
 const preference = "cidadezinha.locale";
 function initial() {
@@ -30,6 +31,7 @@ await i18n.init({
 });
 document.documentElement.lang = start;
 function App() {
+  const [inside, setInside] = useState(false);
   const [locale, setLocale] = useState<Locale>(start);
   const t = i18n.getFixedT(locale);
   function select(next: Locale) {
@@ -60,16 +62,26 @@ function App() {
           </button>
         ))}
       </fieldset>
-      <div className="my-auto py-10 flex flex-col md:flex-row items-center justify-between gap-8">
-        <header className="text-center md:text-left">
-          <h1 className="font-display font-bold tracking-tight text-clay text-[clamp(2.5rem,8vw,5.5rem)]">
+      <div className="my-auto py-7 grid gap-8 lg:grid-cols-2 items-center">
+        <header className="text-center lg:text-left">
+          <p className="text-xs font-bold uppercase tracking-widest">
+            {t("game")}
+          </p>
+          <h1 className="font-display font-bold tracking-tight text-clay text-[clamp(2.5rem,7vw,5rem)]">
             Cidadezinha
           </h1>
           <p className="font-display italic text-xl md:text-2xl">
             {t("tagline")}
           </p>
+          <p className="mt-4 max-w-sm mx-auto lg:mx-0">{t("intro")}</p>
         </header>
-        <section className="w-full max-w-sm" aria-live="polite">
+        <RoomEntry t={t} onInside={setInside} />
+      </div>
+      {!inside && (
+        <section
+          className="w-full max-w-sm self-center mt-8 mb-10"
+          aria-live="polite"
+        >
           <p className="text-center mb-3 uppercase font-bold tracking-widest text-xs">
             {t("sample")}
           </p>
@@ -106,7 +118,7 @@ function App() {
             </div>
           </article>
         </section>
-      </div>
+      )}
     </main>
   );
 }
