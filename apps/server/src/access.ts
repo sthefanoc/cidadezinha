@@ -1,3 +1,4 @@
+import { registerGame, sendGame } from "./game.js";
 import { configure, connected, hostRecovery } from "./lobby.js";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
@@ -55,7 +56,7 @@ export async function memberView(
   const result = await db.query(
     `SELECT r.id AS "roomId", r.host_id AS "hostId", g.id AS "guestId",
  r.last_activity+interval '30 days' AS "expiresAt",
- (SELECT json_build_object('id',id,'preset',private_state->>'preset','status',status) FROM matches WHERE room_id=r.id AND status IN ('lobby','active','paused')) AS match,
+ (SELECT json_build_object('id',id,'preset',private_state->>'preset','status',status) FROM matches WHERE room_id=r.id AND status=r.status AND (status <> 'finished' OR private_state ? 'game')) AS match,
  (SELECT json_agg(json_build_object('guestId',guest_id,'nickname',nickname,'seat',seat,'ready',ready) ORDER BY seat)
  FROM members WHERE room_id=r.id) AS members
  FROM rooms r JOIN members m ON m.room_id=r.id JOIN guests g ON m.guest_id=g.id
@@ -192,6 +193,7 @@ export function access(pool: Pool, origin: string, io: Server) {
       if (socket) void refresh(socket);
     }
   }
+  registerGame(pool, io, broadcast);
   const observe = hostRecovery(pool, io, broadcast);
   async function refresh(socket: import("socket.io").Socket) {
     const { roomId, hash } = socket.data;
@@ -199,6 +201,8 @@ export function access(pool: Pool, origin: string, io: Server) {
       const view = await memberView(pool, roomId, hash, io);
       observe(roomId, view.hostId);
       socket.emit("room:view", view);
+      if (view.match && view.match.status !== "lobby")
+        await sendGame(pool, socket);
     } catch {
       socket.disconnect(true);
     }
@@ -218,7 +222,7 @@ export function access(pool: Pool, origin: string, io: Server) {
       const url = req.url ?? "";
       const existing = secret(req);
       const route =
-        /^\/api\/rooms\/([^/]+)(?:\/(invite|revoke|match|preset|ready|start))?$/.exec(
+        /^\/api\/rooms\/([^/]+)(?:\/(invite|revoke|match|preset|ready|start|rematch))?$/.exec(
           url,
         );
       if (req.method === "GET" && route && !route[2]) {

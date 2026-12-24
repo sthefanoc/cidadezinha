@@ -1,3 +1,4 @@
+export * from "./game.js";
 export * from "./chat.js";
 import { z } from "zod";
 export const probeRequest = z.strictObject({ version: z.literal(1) });
@@ -30,7 +31,10 @@ export const roomView = roomJoined.extend({
   hostId: z.uuid(),
   expiresAt: z.iso.datetime(),
   match: presetRequest
-    .extend({ id: z.uuid(), status: z.enum(["lobby", "active", "paused"]) })
+    .extend({
+      id: z.uuid(),
+      status: z.enum(["lobby", "active", "paused", "finished"]),
+    })
     .nullable(),
   members: z
     .array(
