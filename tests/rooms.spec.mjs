@@ -35,6 +35,10 @@ test("private invitation, live roster, seat recovery and revocation", async ({
   await page.getByRole("button", { name: "Revoke link" }).click();
   await page.getByRole("button", { name: "Confirm" }).click();
   await expect(page.getByText("Invite revoked.")).toBeVisible();
+  await friend.route("**/api/rooms/*", (route) => route.abort(), { times: 1 });
+  await friend.reload();
+  await friend.getByRole("button", { name: "Tentar novamente" }).click();
+  await expect(friend.getByText("Bia", { exact: true })).toBeVisible();
   await friend.context().clearCookies();
   await friend.reload();
   await expect(friend.getByRole("alert")).toContainText("Sala indisponível");

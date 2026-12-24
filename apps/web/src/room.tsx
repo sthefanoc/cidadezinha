@@ -179,12 +179,13 @@ export function RoomEntry({
   const [nickname, setNickname] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [_retry, setRetry] = useState(0);
+  const [attempt, setAttempt] = useState(0);
   const [online, setOnline] = useState(false);
   useEffect(() => {
     onInside(roomId !== null);
     if (roomId === null) return;
     let active = true;
+    if (attempt > 0) setOnline(false);
     setError("");
     const socket = io({
       autoConnect: false,
@@ -219,7 +220,7 @@ export function RoomEntry({
       active = false;
       socket.disconnect();
     };
-  }, [roomId, onInside]);
+  }, [roomId, onInside, attempt]);
   async function submit() {
     if (busy) return;
     const name = nickname.trim();
@@ -321,7 +322,7 @@ export function RoomEntry({
               <button
                 className="action"
                 type="button"
-                onClick={() => setRetry((v) => v + 1)}
+                onClick={() => setAttempt((value) => value + 1)}
               >
                 {t("refresh")}
               </button>
@@ -341,7 +342,7 @@ export function RoomEntry({
           <button
             type="button"
             className="action"
-            onClick={() => setRetry((v) => v + 1)}
+            onClick={() => setAttempt((value) => value + 1)}
           >
             {t("retry")}
           </button>
