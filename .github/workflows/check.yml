@@ -38,7 +38,7 @@ jobs:
         run: |
           docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d cidadezinha_test < db/migrations/001_foundation.sql
           docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d cidadezinha_test < db/test.sql
-      - run: node --test tests/access.integration.mjs
+      - run: node --test tests/*.integration.mjs
       - run: npm audit --audit-level=high
       - run: npx playwright install --with-deps chromium
       - run: npm run browser

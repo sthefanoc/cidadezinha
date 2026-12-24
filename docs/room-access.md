@@ -27,3 +27,34 @@ the recipient's allowlisted room view. Anonymous sockets support the public prob
 Recheck membership on each future room command. The service uses a generic UNAVAILABLE
 error for denied access. Invalid payloads return INVALID_REQUEST and exhausted limits
 return RATE_LIMIT.
+
+## Lobby lifecycle
+
+POST a JSON object to the indicated suffix of `/api/rooms/:roomId/`.
+Success returns status ok. Each mutation locks the room and checks the session and
+membership again. A committed change delivers a new room:view to connected members.
+The view adds expiresAt (UTC), a connected flag per member and either a null match
+or its id, status and preset. Match secrets remain server-side.
+
+| Suffix | Actor | Body |
+| --- | --- | --- |
+| match | host | preset as standard or tutorial |
+| preset | host | preset as standard or tutorial |
+| ready | connected member | ready as a boolean |
+| start | host | empty object |
+
+Both presets use six starting coins. For rules v1, standard shuffles all headlines.
+Tutorial opens with Festa Junina and shuffles the remaining fourteen without replacement.
+The lobby persists the choice in private_state.preset. The M2 engine must preserve
+that field and implement the corresponding deal.
+
+Creating a match, changing presets or adding a member clears everyone's readiness.
+Start requires 3–8 connected, ready members with valid sessions. It marks the room
+and match active and invalidates the invitation. Multiple sockets count as one guest.
+After the host loses all connections for 60 seconds while others remain, the server
+rechecks presence and transfers controls to the earliest joined connected member.
+The new host can generate a fresh link while still in the lobby. This timer is
+process-local. After restart, connected clients establish presence again.
+
+Run `node --test tests/*.integration.mjs` with the disposable database above.
+The host transfer test waits the full 60 seconds.
