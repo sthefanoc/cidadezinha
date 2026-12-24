@@ -6,3 +6,31 @@ export const probeResponse = z.union([
   z.strictObject({ error: z.literal("INVALID_REQUEST") }),
 ]);
 export type ProbeResponse = z.infer<typeof probeResponse>;
+
+const nickname = z
+  .string()
+  .trim()
+  .min(1)
+  .max(32)
+  .regex(/^[^\p{Cc}]+$/u);
+const inviteToken = z.string().regex(/^[\w-]{22}$/);
+export const roomRequest = z.strictObject({ nickname });
+export const joinRequest = roomRequest.extend({ inviteToken });
+export const roomAuth = z.strictObject({ roomId: z.uuid() });
+export const roomJoined = roomAuth.extend({ guestId: z.uuid() });
+export const roomCreated = roomJoined.extend({ inviteToken });
+export const inviteRotated = z.strictObject({ inviteToken });
+export const roomView = roomJoined.extend({
+  hostId: z.uuid(),
+  members: z
+    .array(
+      z.strictObject({
+        guestId: z.uuid(),
+        nickname,
+        seat: z.int().min(1).max(8),
+        ready: z.boolean(),
+      }),
+    )
+    .max(8),
+});
+export type RoomView = z.infer<typeof roomView>;
