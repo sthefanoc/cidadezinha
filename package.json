@@ -16,10 +16,13 @@
     "typecheck": "tsc -b --force",
     "test": "node --test tests/*.test.mjs",
     "build": "npm run typecheck && npm run build -w apps/web",
-    "check": "npm run format && npm run lint && npm run build && npm test && npm ls --all --silent"
+    "check": "npm run format && npm run lint && npm run build && npm test && npm ls --all --silent",
+    "start": "node --env-file-if-exists=.env apps/server/dist/index.js",
+    "browser": "playwright test tests/*.spec.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
+    "@playwright/test": "1.66.1",
     "@types/node": "24.19.5",
     "typescript": "5.9.3"
   }
