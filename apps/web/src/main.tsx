@@ -63,7 +63,7 @@ function App() {
         ))}
       </fieldset>
       <div className="my-auto py-7 grid gap-8 lg:grid-cols-2 items-center">
-        <header className="text-center lg:text-left">
+        <header className="text-center lg:text-left lg:self-start lg:sticky lg:top-12">
           <p className="text-xs font-bold uppercase tracking-widest">
             {t("game")}
           </p>
@@ -73,7 +73,9 @@ function App() {
           <p className="font-display italic text-xl md:text-2xl">
             {t("tagline")}
           </p>
-          <p className="mt-4 max-w-sm mx-auto lg:mx-0">{t("intro")}</p>
+          {!inside && (
+            <p className="mt-4 max-w-sm mx-auto lg:mx-0">{t("intro")}</p>
+          )}
         </header>
         <RoomEntry t={t} onInside={setInside} />
       </div>
