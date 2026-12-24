@@ -58,3 +58,46 @@ test("three friends chat, change rules and start in two languages", async ({
     await caio.close();
   }
 });
+
+test("reconnect with 51 missed messages pages from the latest batch", async ({
+  page,
+}) => {
+  const { Pool } = await import("pg");
+  const connectionString =
+    process.env.TEST_DATABASE_URL ?? "postgresql://localhost/cidadezinha_test";
+  expect(new URL(connectionString).pathname).toBe("/cidadezinha_test");
+  const db = new Pool({ connectionString });
+  try {
+    await page.addInitScript(() => {
+      const Native = WebSocket;
+      window.WebSocket = class extends Native {
+        constructor(...args) {
+          super(...args);
+          window.disconnectRoom = () => this.close();
+        }
+      };
+    });
+    await page.goto("http://localhost:3187");
+    await page.getByLabel("Nickname").fill("Lia");
+    await button(page, "Create a private room").click();
+    await button(page, "Chat").click();
+    await page.getByLabel("Message", { exact: true }).fill("cached");
+    await button(page, "Send").click();
+    await expect(page.getByText("cached")).toBeVisible();
+    const id = new URL(page.url()).searchParams.get("room");
+    await page.context().setOffline(true);
+    await page.evaluate(() => window.disconnectRoom());
+    await expect(button(page, "Refresh room")).toBeVisible();
+    await db.query(
+      `INSERT INTO messages(room_id,sequence,guest_id,client_message_id,body)
+ SELECT room_id,n,guest_id,gen_random_uuid()::text,'missed '||n FROM members CROSS JOIN generate_series(2,52) n WHERE room_id=$1`,
+      [id],
+    );
+    await page.context().setOffline(false);
+    await button(page, "Earlier messages").click({ timeout: 15000 });
+    await expect(page.getByRole("log").locator("p")).toHaveCount(52);
+    await expect(page.getByText("missed 2", { exact: true })).toBeVisible();
+  } finally {
+    await db.end();
+  }
+});

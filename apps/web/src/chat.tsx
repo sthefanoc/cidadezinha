@@ -34,7 +34,7 @@ export function Chat({
   const [body, setBody] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [more, setMore] = useState(false);
+  const [cursor, setCursor] = useState<string>();
   const [older, setOlder] = useState<string>();
   const [retry, setRetry] = useState(0);
   const pending = useRef<{ clientMessageId: string; body: string } | null>(
@@ -70,7 +70,8 @@ export function Chat({
         const result = chatHistoryResponse.parse(raw);
         if ("error" in result) throw Error();
         setMessages((old) => combine(old, result.messages));
-        setMore(result.hasMore);
+        // A cached message may predate a gap across reconnects. Page from the server batch only.
+        setCursor(result.hasMore ? result.messages[0]?.sequence : undefined);
       })
       .catch(() => {
         if (alive) setError("historyError");
@@ -81,6 +82,7 @@ export function Chat({
   }, [socket, online, older, retry]);
   useEffect(() => {
     function reconnect() {
+      setCursor(undefined);
       setOlder(undefined);
     }
     socket.on("connect", reconnect);
@@ -137,12 +139,12 @@ export function Chat({
       </button>
       {open && (
         <>
-          {more && (
+          {cursor && (
             <button
               className="action"
               type="button"
               disabled={!online}
-              onClick={() => setOlder(messages[0]?.sequence)}
+              onClick={() => setOlder(cursor)}
             >
               {t("older")}
             </button>
