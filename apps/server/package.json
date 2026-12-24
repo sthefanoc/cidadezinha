@@ -9,6 +9,7 @@
     "@cidadezinha/engine": "0.0.0",
     "@cidadezinha/protocol": "0.0.0",
     "pg": "8.23.1",
+    "sirv": "3.0.2",
     "socket.io": "4.8.4"
   },
   "devDependencies": {
