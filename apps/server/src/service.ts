@@ -1,10 +1,12 @@
+import { Pool } from "pg";
+import { access } from "./access.js";
 import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
 import { Server } from "socket.io";
 import sirv from "sirv";
 import { probeRequest, type ProbeResponse } from "@cidadezinha/protocol";
 
-export function createService(origin: string) {
+export function createService(origin: string, pool = new Pool()) {
   const parsed = new URL(origin);
   if (
     parsed.origin !== origin ||
@@ -20,6 +22,10 @@ export function createService(origin: string) {
   );
   const http = createServer((req, res) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
+    if (req.url?.startsWith("/api/")) {
+      void api(req, res);
+      return;
+    }
     if (req.method !== "GET" && req.method !== "HEAD") {
       res.writeHead(405).end();
       return;
@@ -41,6 +47,7 @@ export function createService(origin: string) {
     maxHttpBufferSize: 16384,
     allowRequest: (req, done) => done(null, req.headers.origin === origin),
   });
+  const api = access(pool, origin, io);
   io.on("connection", (socket) => {
     socket.on(
       "probe",

@@ -11,7 +11,9 @@ export default defineConfig({
     env: {
       PORT: "3187",
       PUBLIC_ORIGIN: "http://localhost:3187",
-      DATABASE_URL: "postgresql://localhost/cidadezinha_test",
+      DATABASE_URL:
+        process.env.TEST_DATABASE_URL ??
+        "postgresql://localhost/cidadezinha_test",
     },
   },
 });
