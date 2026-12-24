@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #273931;
+  --color-paper: #fff9e9;
+  --color-clay: #9d3822;
+  --color-honey: #ffcc69;
+  --font-display: Georgia, serif;
+}
+body {
+  color: var(--color-ink);
+  background: radial-gradient(ellipse at 70% 20%, #fff8d9, #f3e0b7);
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 3px solid #174e88;
+  outline-offset: 4px;
+}

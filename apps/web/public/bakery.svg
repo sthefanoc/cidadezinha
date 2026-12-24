@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200">
+<title>Padaria / Bakery</title>
+ <rect width="380" height="200" fill="#94d7cd"/>
+ <circle cx="280" cy="59" r="46" fill="#fff3ae"/>
+ <path fill="#699c68" d="M0 80Q60 40 158 112T380 68V200H0"/>
+ <path fill="#397359" d="M0 72q22-30 41 12 21 0 23 33h265q6-51 34-32l17-19v134H0"/>
+ <path fill="#e9bc80" d="M0 168h380v32H0z"/>
+ <g stroke="#493426" stroke-width="3" stroke-linejoin="round">
+ <path fill="#f3bd66" d="M85 55h210v125H85z"/>
+ <path fill="#ab482c" d="M58 65l33-42h198l33 42z"/>
+ <path fill="#e57040" d="M60 65h260v10H60z"/>
+ <path fill="#fff3cd" d="M72 115l16-32h204l16 32z"/>
+ <path fill="#af3929" stroke="none" d="M78 114l14-29h19l-12 29zm41 0 9-29h20l-6 29zm40 0 4-29h18l-1 29zm41 0-1-29h18l4 29zm38 0-6-29h20l9 29zm43 0-12-29h19l14 29z"/>
+ <path fill="#26524b" d="M102 117h49v45h-49zm127 0h49v45h-49zm-62 63v-63h46v63z"/>
+ <path stroke="#fff1c6" d="M126 118v43m127-43v43m-150-23h47m80 0h47"/>
+ <ellipse cx="190" cy="60" rx="47" ry="21" fill="#fff1c6"/>
+ <path fill="#e3a14b" d="M161 64q0-17 29-17t29 17q-2 8-29 8t-29-8z"/>
+ <path d="M177 50l5 9m6-11 5 9m6-8 5 9"/>
+ </g>
+</svg>
