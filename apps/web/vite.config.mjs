@@ -1,3 +1,4 @@
+import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
 import { resolve, sep } from "node:path";
 import { defineConfig } from "vite";
@@ -11,6 +12,7 @@ export function assertClientModule(id) {
 }
 export default defineConfig({
   plugins: [
+    tailwindcss(),
     {
       name: "client-boundary",
       load(id) {
