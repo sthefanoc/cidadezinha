@@ -1,3 +1,4 @@
+export * from "./chat.js";
 import { z } from "zod";
 export const probeRequest = z.strictObject({ version: z.literal(1) });
 export const healthResponse = z.strictObject({ status: z.literal("ok") });

@@ -1,3 +1,4 @@
+import { registerChat } from "./chat.js";
 import { Pool } from "pg";
 import { access } from "./access.js";
 import { createServer } from "node:http";
@@ -48,6 +49,7 @@ export function createService(origin: string, pool = new Pool()) {
     allowRequest: (req, done) => done(null, req.headers.origin === origin),
   });
   const api = access(pool, origin, io);
+  registerChat(pool, io);
   io.on("connection", (socket) => {
     socket.on(
       "probe",
