@@ -52,7 +52,24 @@ for (const seats of [3, 8])
           pages.map(async (p) => {
             await expect(p.locator(".roles button")).toHaveCount(10);
             if (round === 1) {
+              await expect(p.locator(".roles img")).toHaveCount(10);
+              await expect(p.locator(".cover")).toBeVisible();
+              await expect
+                .poll(() =>
+                  p.evaluate(() =>
+                    Array.from(document.images).every(
+                      (i) => i.complete && i.naturalWidth > 0,
+                    ),
+                  ),
+                )
+                .toBe(true);
               await capture(p, "ranking");
+              if (p === pages[1]) {
+                await button(p, "Chat").click();
+                await expect(p.getByRole("log")).toBeVisible();
+                await button(p, "Town").click();
+                await expect(p.getByRole("log")).toHaveCount(0);
+              }
               if (p === page) {
                 await button(p, "Português").click();
                 await expect(button(p, "Minha mão (3)")).toBeVisible();
@@ -60,6 +77,7 @@ for (const seats of [3, 8])
               }
               await button(p, "My hand (3)").click();
               await expect(p.locator(".cards article")).toHaveCount(3);
+              await expect(p.locator(".building")).toHaveCount(3);
               await capture(p, "hand");
               await button(p, "Town").click();
             }

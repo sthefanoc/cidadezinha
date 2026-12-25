@@ -18,17 +18,21 @@ function combine(old: ChatMessage[], batch: ChatMessage[]) {
 }
 
 export function Chat({
+  control,
   socket,
   t,
   guest,
   online,
 }: {
+  control?: { open: boolean; toggle: (value: boolean) => void };
   socket: Socket;
   t: TFunction;
   guest: string;
   online: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const open = control?.open ?? expanded;
+  const setOpen = control?.toggle ?? setExpanded;
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [unread, setUnread] = useState(0);
   const [body, setBody] = useState("");
@@ -121,7 +125,7 @@ export function Chat({
     }
   }
   return (
-    <section className="grid gap-2 min-w-0">
+    <section className="chat-panel grid gap-2 min-w-0">
       <button
         type="button"
         className="action flex justify-between gap-2"
@@ -138,7 +142,7 @@ export function Chat({
         <span aria-hidden="true">{open ? "−" : "+"}</span>
       </button>
       {open && (
-        <>
+        <div className="chat-feed grid min-w-0 gap-2">
           {cursor && (
             <button
               className="action"
@@ -205,7 +209,7 @@ export function Chat({
               )}
             </div>
           )}
-        </>
+        </div>
       )}
     </section>
   );

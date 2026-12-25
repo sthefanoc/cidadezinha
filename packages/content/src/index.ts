@@ -67,6 +67,8 @@ const entryEn = {
   nobody: "nobody",
   bank: "Bank",
   logNight: "{{actor}} · Night earnings {{coins}} · Scandals {{scandals}}",
+  economy:
+    "Each operating shop pays one coin. Each operating underworld business pays two coins and adds one evidence. Coins never break a tie. Chat promises are voluntary.",
   detailRules:
     "The first seat rotates each round. In order, each player gets their first available role or a random remaining role. Each turn brings two coins and a card. You may use one power before building. Each neighborhood may hold each design once. Suspended businesses still score but earn nothing that night.",
   scoring:
@@ -214,6 +216,8 @@ const entryPt = {
   nobody: "ninguém",
   bank: "Banco",
   logNight: "{{actor}} · Ganhos da noite {{coins}} · Escândalos {{scandals}}",
+  economy:
+    "Cada comércio em funcionamento paga uma moeda. Cada negócio do submundo em funcionamento paga duas moedas e gera uma prova. Moedas não desempatam. Promessas no chat são voluntárias.",
   detailRules:
     "A primeira posição muda a cada rodada. Em ordem, cada pessoa recebe o primeiro papel disponível da sua lista ou outro por sorteio. A cada turno, receba duas moedas e uma carta. Use até um poder antes de construir. Não repita construções no bairro. Negócios suspensos ainda pontuam, mas não rendem naquela noite.",
   scoring:
