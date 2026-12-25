@@ -1,3 +1,4 @@
+import { disconnected, recoveryAction } from "./recovery.js";
 import { registerGame, sendGame } from "./game.js";
 import { configure, connected, hostRecovery } from "./lobby.js";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
@@ -56,7 +57,7 @@ export async function memberView(
   const result = await db.query(
     `SELECT r.id AS "roomId", r.host_id AS "hostId", g.id AS "guestId",
  r.last_activity+interval '30 days' AS "expiresAt",
- (SELECT json_build_object('id',id,'preset',private_state->>'preset','status',status) FROM matches WHERE room_id=r.id AND status=r.status AND (status <> 'finished' OR private_state ? 'game')) AS match,
+ (SELECT json_build_object('id',id,'preset',private_state->>'preset','status',status,'pauseId',private_state->>'pauseId','confirmed',coalesce(private_state->'confirmed','[]'::jsonb)) FROM matches WHERE room_id=r.id AND status=r.status AND (status <> 'finished' OR private_state ? 'game') AND (status <> 'abandoned' OR private_state ? 'abandoned')) AS match,
  (SELECT json_agg(json_build_object('guestId',guest_id,'nickname',nickname,'seat',seat,'ready',ready) ORDER BY seat)
  FROM members WHERE room_id=r.id) AS members
  FROM rooms r JOIN members m ON m.room_id=r.id JOIN guests g ON m.guest_id=g.id
@@ -211,7 +212,12 @@ export function access(pool: Pool, origin: string, io: Server) {
     if (socket.data.roomId) {
       void socket.join(socket.data.roomId);
       broadcast(socket.data.roomId);
-      socket.on("disconnect", () => broadcast(socket.data.roomId));
+      socket.on("disconnect", () => {
+        const { roomId } = socket.data;
+        void disconnected(pool, roomId, () => connected(io, roomId))
+          .catch(() => console.error("Disconnect recovery unavailable"))
+          .finally(() => broadcast(roomId));
+      });
     }
   });
 
@@ -222,7 +228,7 @@ export function access(pool: Pool, origin: string, io: Server) {
       const url = req.url ?? "";
       const existing = secret(req);
       const route =
-        /^\/api\/rooms\/([^/]+)(?:\/(invite|revoke|match|preset|ready|start|rematch))?$/.exec(
+        /^\/api\/rooms\/([^/]+)(?:\/(invite|revoke|match|preset|ready|start|rematch|pause|resume|abandon|activity))?$/.exec(
           url,
         );
       if (req.method === "GET" && route && !route[2]) {
@@ -259,7 +265,28 @@ export function access(pool: Pool, origin: string, io: Server) {
             !roomAuth.safeParse({ roomId: route[1] }).success
           )
             throw new Failure();
-          if (route[2] !== "invite" && route[2] !== "revoke") {
+          const refreshed = await db.query(
+            `UPDATE guests SET expires_at=${expiry} WHERE secret_hash=$1 AND expires_at>now()`,
+            [digest(existing)],
+          );
+          if (!refreshed.rowCount) throw new Failure();
+          key = existing;
+          if (["pause", "resume", "abandon", "activity"].includes(route[2])) {
+            const id = String(route[1]);
+            if (
+              !(await recoveryAction(
+                db,
+                id,
+                digest(existing),
+                route[2],
+                body,
+                () => connected(io, id),
+              ))
+            )
+              throw new Failure();
+            updated = id;
+            response = { status: "ok" };
+          } else if (route[2] !== "invite" && route[2] !== "revoke") {
             const roomId = String(route[1]);
             if (
               !(await configure(
