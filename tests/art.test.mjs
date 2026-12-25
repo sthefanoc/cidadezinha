@@ -20,6 +20,7 @@ test("every v1 subject has a unique, self-contained, text-free illustration and 
       "utf8",
     );
     assert.match(body, /^<svg .*viewBox="0 0 \d+ \d+"/);
+    assert.match(body, /^<svg aria-hidden="true"/);
     assert.ok(body.trim().endsWith("</svg>"), id);
     assert.doesNotMatch(
       body,
