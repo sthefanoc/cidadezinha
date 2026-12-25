@@ -26,6 +26,10 @@ export const presetRequest = z.strictObject({
   preset: z.enum(["standard", "tutorial"]),
 });
 export const readyRequest = z.strictObject({ ready: z.boolean() });
+export const pauseRequest = z.strictObject({ matchId: z.uuid() });
+export const abandonRequest = pauseRequest.extend({
+  confirmed: z.literal(true),
+});
 export const startRequest = z.strictObject({});
 export const roomView = roomJoined.extend({
   hostId: z.uuid(),
@@ -33,7 +37,8 @@ export const roomView = roomJoined.extend({
   match: presetRequest
     .extend({
       id: z.uuid(),
-      status: z.enum(["lobby", "active", "paused", "finished"]),
+      status: z.enum(["lobby", "active", "paused", "finished", "abandoned"]),
+      confirmed: z.array(z.uuid()).default([]),
     })
     .nullable(),
   members: z

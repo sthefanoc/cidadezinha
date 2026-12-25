@@ -1,3 +1,5 @@
+import { missing, counters } from "./recovery.js";
+import { connected } from "./lobby.js";
 import { createHash, randomInt } from "node:crypto";
 import {
   createGame,
@@ -58,12 +60,17 @@ async function snapshot(pool: Pool, user: User) {
   });
 }
 
-async function apply(db: PoolClient, user: User, command: GameCommand) {
+async function apply(
+  db: PoolClient,
+  user: User,
+  command: GameCommand,
+  io: Server,
+) {
   const { guestId, roomId, hash } = user;
   const { matchId, commandId, action, phaseId, expectedRevision } = command;
   const row = (
     await db.query(
-      `SELECT m.revision,m.status,m.private_state ${membership} AND m.id=$4 FOR UPDATE OF r,m`,
+      `SELECT m.revision,m.status,m.private_state ${membership} AND m.id=$4 FOR UPDATE OF g,r,m`,
       [roomId, guestId, hash, matchId],
     )
   ).rows[0];
@@ -97,7 +104,12 @@ async function apply(db: PoolClient, user: User, command: GameCommand) {
     if (e instanceof RangeError) return { error: "ILLEGAL" };
     throw e;
   }
-  const status = next.phase.kind === "finished" ? "finished" : "active";
+  const status =
+    next.phase.kind === "finished"
+      ? "finished"
+      : missing(next, connected(io, roomId))
+        ? "paused"
+        : "active";
   await db.query(
     "UPDATE matches SET private_state=$1,revision=$2,status=$3 WHERE id=$4",
     [{ ...row.private_state, game: next }, revision, status, matchId],
@@ -109,6 +121,10 @@ async function apply(db: PoolClient, user: User, command: GameCommand) {
   await db.query(
     "INSERT INTO receipts (room_id,match_id,guest_id,command_id,request_digest,accepted_revision) VALUES($1,$2,$3,$4,$5,$6)",
     [roomId, matchId, guestId, commandId, digest, revision],
+  );
+  await db.query(
+    "UPDATE guests SET expires_at=clock_timestamp()+interval '30 days' WHERE id=$1",
+    [guestId],
   );
   await record(db, matchId, revision, next, prior.history.length);
   return { commandId, revision, changed: true };
@@ -137,21 +153,30 @@ export function registerGame(
     socket.on("game:command", async (input: unknown, ack: unknown) => {
       if (typeof ack !== "function") return;
       const parsed = gameCommand.safeParse(input);
-      if (!parsed.success) return ack({ error: "INVALID_REQUEST" });
+      if (!parsed.success) {
+        counters.rejections++;
+        return ack({ error: "INVALID_REQUEST" });
+      }
+      const started = performance.now();
       try {
         const db = await pool.connect();
         let result: Awaited<ReturnType<typeof apply>>;
         try {
           await db.query("BEGIN");
-          result = await apply(db, socket.data, parsed.data);
+          result = await apply(db, socket.data, parsed.data, io);
           await db.query("COMMIT");
         } catch (error) {
           await db.query("ROLLBACK");
           throw error;
         } finally {
           db.release();
+          counters.transactions++;
+          counters.transactionMs += performance.now() - started;
         }
-        if ("error" in result) return ack({ error: result.error });
+        if ("error" in result) {
+          counters.rejections++;
+          return ack({ error: result.error });
+        }
         ack({ commandId: result.commandId, revision: result.revision });
         if ("changed" in result) broadcast(socket.data.roomId);
       } catch {
