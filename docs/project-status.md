@@ -62,3 +62,24 @@ passing. No live deployment or human playtest is verified.
 2. M1 identity and access (#12–13) are active on `feat/cz-009-room-access`.
    Reconcile branches before assigning lobby and chat (#14–15). Verify real
    sessions and room isolation before relying on guest-specific state.
+
+## M1 lobby and chat checkpoint
+
+Production at `c622261e0e8f26a81e339b7e6db4e515d41904a4` contains M0 via
+[#43](https://github.com/sthefanoc/cidadezinha/pull/43). Production checks
+[passed](https://github.com/sthefanoc/cidadezinha/actions/runs/51638422738).
+This records repository promotion only.
+
+| Staging integration | Merge |
+| --- | --- |
+| #42 guest sessions and invitations | `9f7edaca512b71e7b990bda266d6108afa98e963` |
+| #44 room entry and recovery | `458dde513d35eb04e3c2262a9ab88ae0d542ff38` |
+| #45 lobby and host transfer | `1ff5319648aa7e1ec4be2b5552cbfa2adf86b2c0` |
+| #46 persistent chat | `74569f8ad245b939273a2eaa9dcc4d64730f9165` |
+
+The lobby client branch for #14 and #15 builds on #46. Local workspace
+checks and four Chromium tests passed, including three guests switching
+presets, chatting in two languages and starting together. Independent
+review, hosted checks, staging integration and milestone QA remain pending.
+Verify room isolation and host transfer before freezing M1. Starting a
+match locks the roster. The first playable turn depends on M2.
