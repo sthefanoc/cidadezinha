@@ -114,7 +114,7 @@ inside the disposable test database.
 
 Keep the original browser profile and room URL. The game retries an
 unacknowledged choice with its original command ID. Only that pending command
-is stored in session storage under its guest and match IDs. The browser
+is stored in session storage under room, guest and match IDs. An authoritative room view clears obsolete choices after abandonment or rematch. The browser
 removes it on acknowledgement. If storage is blocked, retries work in the
 current page only. Reloading requests the current seat view. Switching
 language does not reconnect the seat.

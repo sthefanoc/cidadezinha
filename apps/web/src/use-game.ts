@@ -15,9 +15,10 @@ export function useGame(
   matchId: string,
   online: boolean,
   guestId: string,
+  roomId: string,
 ) {
   const [view, setView] = useState<GameView>();
-  const key = `pending:${guestId}:${matchId}`;
+  const key = `pending:${roomId}:${guestId}:${matchId}`;
   const [pending, setPending] = useState<GameCommand | undefined>(() => {
     try {
       const saved = gameCommand.safeParse(
