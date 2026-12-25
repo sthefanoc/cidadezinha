@@ -28,16 +28,20 @@ export async function configure(
   const room = (
     await db.query(
       `SELECT r.host_id,g.id FROM rooms r JOIN members m ON r.id=m.room_id
- JOIN guests g ON g.id=m.guest_id WHERE r.id=$1 AND r.status=$3
+ JOIN guests g ON g.id=m.guest_id WHERE r.id=$1 AND r.status=ANY($3::text[])
  AND r.last_activity>now()-interval '30 days' AND g.secret_hash=$2 AND g.expires_at>now() FOR UPDATE OF r`,
-      [roomId, hash, action === "rematch" ? "finished" : "lobby"],
+      [
+        roomId,
+        hash,
+        action === "rematch" ? ["finished", "abandoned"] : ["lobby"],
+      ],
     )
   ).rows[0];
   if (!room || (action !== "ready" && room.id !== room.host_id)) return false;
   if (action === "rematch") {
     if (!presetRequest.safeParse(input).success) return false;
     await db.query(
-      "UPDATE matches SET private_state=private_state-'game' WHERE room_id=$1 AND status='finished'",
+      "UPDATE matches SET private_state=private_state-'game'-'abandoned' WHERE room_id=$1 AND status IN ('finished','abandoned')",
       [roomId],
     );
     await db.query("UPDATE rooms SET status='lobby' WHERE id=$1", [roomId]);

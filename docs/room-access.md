@@ -58,3 +58,54 @@ process-local. After restart, connected clients establish presence again.
 
 Run `node --test tests/*.integration.mjs` with the disposable database above.
 The host transfer test waits the full 60 seconds.
+
+## Recovery and retention
+
+Use one persistent server process per database. Before accepting connections,
+the server removes expired rooms, pauses active games and clears previous
+resume confirmations. A second process would interrupt live games. Apply the
+schema before startup. If recovery fails, investigate database connectivity
+and migrations before retrying.
+
+A guest may lose a connection while waiting for another seat. The server
+checks the required decision after a disconnect and after each game action.
+It pauses when an offline player owes a ranking, a turn or a pledge. No
+automatic move is made. A second connection for that guest preserves presence.
+
+Use same-origin JSON POST requests under `/api/rooms/:roomId/`.
+
+| Suffix | Actor | Body |
+| --- | --- | --- |
+| pause | connected member of active game | matchId |
+| resume | connected member of paused game, all seats online | matchId and pauseId |
+| abandon | connected host of paused game | matchId, pauseId and confirmed set to true |
+| rematch | host after finish or abandonment | preset |
+| activity | current member after user interaction | empty object |
+
+Each pause and server restart creates a new match.pauseId. It stays fixed while consent is collected. Old consent and abandonment payloads are rejected.
+
+The room view includes `match.confirmed`, the IDs of guests who confirmed
+resume. Each guest confirms once. Losing all connections withdraws that
+guest's confirmation. Play resumes when every seat confirms. Abandonment
+records a separate terminal status and removes the playable snapshot. The
+room and chat remain available for a new match.
+
+Use `game:sync` with an empty object after reconnecting or missing a view.
+The acknowledgement contains the caller's view or null. Retry an unacknowledged
+command with its original ID and payload. A committed receipt survives a
+restart and returns its original revision, including while paused.
+
+Successful room mutations renew the 30-day guest cookie. Socket messages cannot
+set cookies. Send a throttled activity POST on real interaction to keep the
+browser session current. Never send it from an idle timer. Read-only sync does
+not extend room lifetime. Inactive rooms become inaccessible at 30 days. At
+startup and hourly the server deletes expired rooms, their dependent records
+and expired guests with no remaining membership. Hourly logs record aggregate
+game command rejections, transaction counts, elapsed transaction milliseconds
+and socket disconnects without guest identifiers or private payloads.
+
+The recovery integration test uses an isolated PostgreSQL schema and inspects
+live Socket.IO packets, interrupts a selection, restarts the service, checks
+receipt replay, disconnects a confirmed seat, abandons and rematches, and
+exercises the retention boundary. It requires permission to create schemas
+inside the disposable test database.
