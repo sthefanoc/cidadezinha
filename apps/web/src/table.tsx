@@ -407,7 +407,7 @@ export function Table({ room, socket, matchId, online, t, rematch }: Props) {
     pending,
     refresh,
     submit,
-  } = useGame(socket, matchId, online, room.guestId);
+  } = useGame(socket, matchId, online, room.guestId, room.roomId);
   const [chat, setChat] = useState(false);
   const [again, setAgain] = useState(false);
   const [failed, setFailed] = useState(false);

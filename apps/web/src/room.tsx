@@ -187,6 +187,22 @@ export function RoomEntry({
   const [channel, setChannel] = useState<Socket | null>(null);
   const [online, setOnline] = useState(false);
   useEffect(() => {
+    if (!view) return;
+    const prefix = `pending:${view.roomId}:`;
+    const current =
+      view.match && ["active", "paused"].includes(view.match.status)
+        ? `${prefix}${view.guestId}:${view.match.id}`
+        : null;
+    try {
+      for (const key of Object.keys(sessionStorage)) {
+        if (key.startsWith(prefix) && key !== current)
+          sessionStorage.removeItem(key);
+      }
+    } catch {
+      /* Storage may be disabled. */
+    }
+  }, [view]);
+  useEffect(() => {
     onInside(roomId !== null);
     if (roomId === null) return;
     let active = true;

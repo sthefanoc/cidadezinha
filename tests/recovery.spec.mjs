@@ -112,14 +112,27 @@ test("lost acknowledgement, missing decision, unanimous return and abandonment",
     await button(page, "Abandon match").click();
     await button(page, "Cancel").click();
     await expect(status(page, "Match paused")).toBeVisible();
+    // Preserve a pending private choice while the guest misses both transitions.
+    const phoneKey = await phone.evaluate((command) => {
+      const roomId = new URL(location.href).searchParams.get("room");
+      const key = `pending:${roomId}:guest:${command.matchId}`;
+      sessionStorage.setItem(key, JSON.stringify(command));
+      return key;
+    }, commands[0]);
+    await phone.goto("about:blank");
     await confirm(page, "Abandon match");
-    for (const p of pages) {
+    for (const p of [page, other]) {
       await expect(status(p, "Match abandoned")).toBeVisible();
       await expect(p.locator(".tabletop")).toHaveCount(0);
       await expect(p.getByText(/Victory goes to/)).toHaveCount(0);
     }
     await confirm(page, "Play again");
     await expect(button(other, "I’m ready")).toBeEnabled();
+    await phone.goto(room);
+    await expect(button(phone, "I’m ready")).toBeEnabled();
+    await expect
+      .poll(() => phone.evaluate((k) => sessionStorage.getItem(k), phoneKey))
+      .toBeNull();
     expect(views.length).toBeGreaterThan(0);
     for (const view of views) {
       expect(view).not.toHaveProperty("deck");
