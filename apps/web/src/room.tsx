@@ -1,5 +1,6 @@
 import type { TFunction } from "i18next";
 import { useEffect, useState } from "react";
+import { Table } from "./table.js";
 import { Lobby } from "./lobby.js";
 import { Chat } from "./chat.js";
 import { io, type Socket } from "socket.io-client";
@@ -257,6 +258,34 @@ export function RoomEntry({
     } finally {
       setBusy(false);
     }
+  }
+  if (view?.match && channel && view.match.status !== "lobby") {
+    return (
+      <section className="playing min-w-0">
+        <p className="text-sm font-bold text-clay">
+          {t(
+            view.match.status === "paused"
+              ? "paused"
+              : view.match.status === "finished"
+                ? "finished"
+                : "started",
+          )}
+        </p>
+        <Table
+          key={view.match.id}
+          t={t}
+          matchId={view.match.id}
+          room={view}
+          online={online}
+          socket={channel}
+          rematch={() =>
+            request(`${roomPath(view.roomId)}/rematch`, {
+              preset: view.match?.preset,
+            })
+          }
+        />
+      </section>
+    );
   }
   return (
     <section className="panel w-full max-w-lg mx-auto grid gap-4 min-w-0 p-5 sm:p-8">

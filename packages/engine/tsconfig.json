@@ -5,6 +5,6 @@
     "outDir": "dist",
     "tsBuildInfoFile": "dist/build.tsbuildinfo"
   },
-  "references": [],
+  "references": [{ "path": "../content" }],
   "include": ["src"]
 }
