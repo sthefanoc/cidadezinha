@@ -77,10 +77,12 @@ Use same-origin JSON POST requests under `/api/rooms/:roomId/`.
 | Suffix | Actor | Body |
 | --- | --- | --- |
 | pause | connected member of active game | matchId |
-| resume | connected member of paused game, all seats online | matchId |
-| abandon | connected host of paused game | matchId and confirmed set to true |
+| resume | connected member of paused game, all seats online | matchId and pauseId |
+| abandon | connected host of paused game | matchId, pauseId and confirmed set to true |
 | rematch | host after finish or abandonment | preset |
 | activity | current member after user interaction | empty object |
+
+Each pause and server restart creates a new match.pauseId. It stays fixed while consent is collected. Old consent and abandonment payloads are rejected.
 
 The room view includes `match.confirmed`, the IDs of guests who confirmed
 resume. Each guest confirms once. Losing all connections withdraws that

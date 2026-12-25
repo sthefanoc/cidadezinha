@@ -108,7 +108,7 @@ test("missing decisions, restart, frame privacy and retention", {
     }),
   );
   clients[2].disconnect();
-  await paused;
+  const beforeRestart = { matchId, pauseId: (await paused).match.pauseId };
   assert.ok(frames.length > 0);
   assert.ok(
     !frames.some(
@@ -118,7 +118,7 @@ test("missing decisions, restart, frame privacy and retention", {
         peer.hand.some((id) => f.includes(id)),
     ),
   );
-  await action("resume", { matchId }, host, 403);
+  await action("resume", beforeRestart, host, 403);
   for (const s of clients) s.disconnect();
   await service.io.close();
   await recover(pool);
@@ -131,9 +131,12 @@ test("missing decisions, restart, frame privacy and retention", {
   assert.deepEqual((await sync(clients[1])).hand, peer.hand);
   assert.deepEqual(await send(clients[1], request), submitted);
   assert.equal((await send(clients[0], cmd(rank, initial))).error, "STALE");
-  await action("resume", { matchId }, host);
+  const consent = { matchId, pauseId: (await view()).match.pauseId };
+  assert.notEqual(consent.pauseId, beforeRestart.pauseId);
+  await action("resume", beforeRestart, host, 403);
+  await action("resume", consent, host);
   const onceConfirmed = await sync();
-  await action("resume", { matchId }, host);
+  await action("resume", consent, host);
   assert.equal((await sync()).revision, onceConfirmed.revision);
   assert.deepEqual((await view()).match.confirmed, [host.guestId]);
   const lostConfirmation = new Promise((resolve) =>
@@ -150,14 +153,19 @@ test("missing decisions, restart, frame privacy and retention", {
   clients[0] = await connect(host);
   for (const p of members) {
     assert.equal((await view()).match.status, "paused");
-    await action("resume", { matchId }, p);
+    await action("resume", consent, p);
   }
   assert.equal((await view()).match.status, "active");
   assert.equal((await send(clients[1], cmd(rank, initial))).error, "ILLEGAL");
   await action("pause", { matchId }, members[1]);
-  await action("abandon", { matchId }, host, 403);
-  await action("abandon", { matchId, confirmed: true }, members[1], 403);
-  await action("abandon", { matchId, confirmed: true });
+  const fresh = { matchId, pauseId: (await view()).match.pauseId };
+  assert.notEqual(fresh.pauseId, consent.pauseId);
+  await action("resume", consent, host, 403);
+  await action("abandon", { ...consent, confirmed: true }, host, 403);
+  assert.deepEqual((await view()).match.confirmed, []);
+  await action("abandon", fresh, host, 403);
+  await action("abandon", { ...fresh, confirmed: true }, members[1], 403);
+  await action("abandon", { ...fresh, confirmed: true });
   assert.equal((await view()).match.status, "abandoned");
   assert.equal(await sync(), null);
   await action("rematch", preset);

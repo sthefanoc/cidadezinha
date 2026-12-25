@@ -27,7 +27,8 @@ export const presetRequest = z.strictObject({
 });
 export const readyRequest = z.strictObject({ ready: z.boolean() });
 export const pauseRequest = z.strictObject({ matchId: z.uuid() });
-export const abandonRequest = pauseRequest.extend({
+export const resumeRequest = pauseRequest.extend({ pauseId: z.uuid() });
+export const abandonRequest = resumeRequest.extend({
   confirmed: z.literal(true),
 });
 export const startRequest = z.strictObject({});
@@ -38,6 +39,7 @@ export const roomView = roomJoined.extend({
     .extend({
       id: z.uuid(),
       status: z.enum(["lobby", "active", "paused", "finished", "abandoned"]),
+      pauseId: z.uuid().nullable().default(null),
       confirmed: z.array(z.uuid()).default([]),
     })
     .nullable(),

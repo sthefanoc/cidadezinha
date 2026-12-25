@@ -1,6 +1,6 @@
 import { missing, counters } from "./recovery.js";
 import { connected } from "./lobby.js";
-import { createHash, randomInt } from "node:crypto";
+import { createHash, randomInt, randomUUID } from "node:crypto";
 import {
   createGame,
   project,
@@ -112,7 +112,16 @@ async function apply(
         : "active";
   await db.query(
     "UPDATE matches SET private_state=$1,revision=$2,status=$3 WHERE id=$4",
-    [{ ...row.private_state, game: next }, revision, status, matchId],
+    [
+      {
+        ...row.private_state,
+        game: next,
+        pauseId: status === "paused" ? randomUUID() : null,
+      },
+      revision,
+      status,
+      matchId,
+    ],
   );
   await db.query(
     "UPDATE rooms SET last_activity=clock_timestamp(),status=$1 WHERE id=$2",
