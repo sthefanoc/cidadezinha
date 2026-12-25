@@ -34,7 +34,7 @@ test("lost acknowledgement, missing decision, unanimous return and abandonment",
         const command = /^42(\d+)\["game:command",/.exec(message);
         if (command) {
           commands.push(JSON.parse(message.slice(message.indexOf("[")))[1]);
-          if (commands.length === 1) drop = `43${command[1]}[`;
+          if (commands.length <= 2) drop = `43${command[1]}[`;
         }
       }
       server.send(message);
@@ -77,11 +77,22 @@ test("lost acknowledgement, missing decision, unanimous return and abandonment",
     await expect.poll(() => commands.length, { timeout: 20000 }).toBe(2);
     expect(commands[0]).toEqual(commands[1]);
     await expect(
-      status(page, "Choice saved. Waiting for the others."),
+      page.getByText("Choice saved. Waiting for the others."),
     ).toBeVisible();
     expect(replay).toBeDefined();
     replay();
     await expect(page.locator(".roles")).toHaveCount(0);
+    // A reload after a lost acknowledgement must replay the same receipt.
+    await page.reload();
+    await expect.poll(() => commands.length).toBe(3);
+    expect(commands[2]).toEqual(commands[0]);
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          Object.keys(sessionStorage).some((k) => k.startsWith("pending:")),
+        ),
+      )
+      .toBe(false);
     await phone.goto("about:blank");
     await expect(status(page, "Match paused")).toBeVisible();
     await expect(button(page, "Confirm my return")).toBeDisabled();

@@ -389,7 +389,7 @@ export function Table({ room, socket, matchId, online, t, rematch }: Props) {
     pending,
     refresh,
     submit,
-  } = useGame(socket, matchId, online);
+  } = useGame(socket, matchId, online, room.guestId);
   const [again, setAgain] = useState(false);
   const [failed, setFailed] = useState(false);
   const [saving, setSaving] = useState(false);

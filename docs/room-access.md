@@ -107,3 +107,17 @@ live Socket.IO packets, interrupts a selection, restarts the service, checks
 receipt replay, disconnects a confirmed seat, abandons and rematches, and
 exercises the retention boundary. It requires permission to create schemas
 inside the disposable test database.
+
+### Client recovery
+
+Keep the original browser profile and room URL. The game retries an
+unacknowledged choice with its original command ID. Only that pending command
+is stored in session storage under its guest and match IDs. The browser
+removes it on acknowledgement. If storage is blocked, retries work in the
+current page only. Reloading requests the current seat view. Switching
+language does not reconnect the seat.
+
+Pause from the table and confirm. After a disconnect, wait for all guests to
+return, then each player confirms the current pause. Only the host may
+abandon a paused match, after a separate confirmation. Abandonment preserves
+chat and never awards victory. The host may start another game in the room.

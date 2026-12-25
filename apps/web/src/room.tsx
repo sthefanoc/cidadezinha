@@ -315,7 +315,7 @@ export function RoomEntry({
           </button>
         )}
         <Recovery
-          key={view.match.id + view.match.status}
+          key={view.match.id + view.match.status + view.match.pauseId}
           t={t}
           view={view}
           online={online}

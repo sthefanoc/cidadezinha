@@ -34,6 +34,7 @@ export function Recovery({ view, t, online, post }: Props) {
             ? { preset: match.preset }
             : {
                 matchId: match.id,
+                ...(path === "pause" ? {} : { pauseId: match.pauseId }),
                 ...(path === "abandon" ? { confirmed: true } : {}),
               },
         ),
