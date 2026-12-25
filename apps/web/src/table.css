@@ -284,6 +284,7 @@ main:has(.playing) h1 {
     float: none;
     margin: 0.65rem auto 0;
     width: 100%;
+    max-width: 12rem;
     max-height: 8rem;
     object-fit: contain;
   }

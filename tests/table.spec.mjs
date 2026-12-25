@@ -18,6 +18,7 @@ for (const seats of [3, 8])
       await browser.newPage({
         locale: "en",
         viewport: { width: 360, height: 780 },
+        reducedMotion: "reduce",
       }),
       await browser.newPage({ locale: "en" }),
     ];
@@ -71,7 +72,22 @@ for (const seats of [3, 8])
                 await expect(p.getByRole("log")).toHaveCount(0);
               }
               if (p === page) {
-                await button(p, "Português").click();
+                await button(p, "Português").focus();
+                await p.keyboard.press("Enter");
+                await p.getByText("Como jogar", { exact: true }).click();
+                await expect(
+                  p.getByText(/Cada comércio em funcionamento/),
+                ).toBeVisible();
+                await p.getByText("Como jogar", { exact: true }).click();
+                await p
+                  .getByText("Registro da cidade", { exact: true })
+                  .click();
+                await expect(p.locator("aside ol li").first()).toContainText(
+                  await p.locator(".gazette h2").innerText(),
+                );
+                await p
+                  .getByText("Registro da cidade", { exact: true })
+                  .click();
                 await expect(button(p, "Minha mão (3)")).toBeVisible();
                 await button(p, "English").click();
               }
