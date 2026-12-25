@@ -53,6 +53,11 @@ for (const seats of [3, 8])
             await expect(p.locator(".roles button")).toHaveCount(10);
             if (round === 1) {
               await capture(p, "ranking");
+              if (p === page) {
+                await button(p, "Português").click();
+                await expect(button(p, "Minha mão (3)")).toBeVisible();
+                await button(p, "English").click();
+              }
               await button(p, "My hand (3)").click();
               await expect(p.locator(".cards article")).toHaveCount(3);
               await capture(p, "hand");
