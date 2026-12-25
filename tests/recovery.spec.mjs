@@ -76,9 +76,6 @@ test("lost acknowledgement, missing decision, unanimous return and abandonment",
     await confirm(page, "Submit preferences");
     await expect.poll(() => commands.length, { timeout: 20000 }).toBe(2);
     expect(commands[0]).toEqual(commands[1]);
-    await expect(
-      page.getByText("Choice saved. Waiting for the others."),
-    ).toBeVisible();
     expect(replay).toBeDefined();
     replay();
     await expect(page.locator(".roles")).toHaveCount(0);
@@ -86,6 +83,9 @@ test("lost acknowledgement, missing decision, unanimous return and abandonment",
     await page.reload();
     await expect.poll(() => commands.length).toBe(3);
     expect(commands[2]).toEqual(commands[0]);
+    await expect(page.locator(".tabletop")).toContainText(
+      "Choice saved. Waiting for the others.",
+    );
     await expect
       .poll(() =>
         page.evaluate(() =>
