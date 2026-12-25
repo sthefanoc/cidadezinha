@@ -33,7 +33,7 @@ export const shine = path(
   paper,
 );
 export const svg = (w, h, content) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" stroke-linecap="round" stroke-linejoin="round">\n${content}\n</svg>\n`;
+  `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" stroke-linecap="round" stroke-linejoin="round">\n${content}\n</svg>\n`;
 export const icons = {
   commerce:
     path("M12 24H88V88H12Z", teal) +
