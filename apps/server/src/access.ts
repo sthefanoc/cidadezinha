@@ -57,7 +57,7 @@ export async function memberView(
   const result = await db.query(
     `SELECT r.id AS "roomId", r.host_id AS "hostId", g.id AS "guestId",
  r.last_activity+interval '30 days' AS "expiresAt",
- (SELECT json_build_object('id',id,'preset',private_state->>'preset','status',status,'confirmed',coalesce(private_state->'confirmed','[]'::jsonb)) FROM matches WHERE room_id=r.id AND status=r.status AND (status <> 'finished' OR private_state ? 'game') AND (status <> 'abandoned' OR private_state ? 'abandoned')) AS match,
+ (SELECT json_build_object('id',id,'preset',private_state->>'preset','status',status,'pauseId',private_state->>'pauseId','confirmed',coalesce(private_state->'confirmed','[]'::jsonb)) FROM matches WHERE room_id=r.id AND status=r.status AND (status <> 'finished' OR private_state ? 'game') AND (status <> 'abandoned' OR private_state ? 'abandoned')) AS match,
  (SELECT json_agg(json_build_object('guestId',guest_id,'nickname',nickname,'seat',seat,'ready',ready) ORDER BY seat)
  FROM members WHERE room_id=r.id) AS members
  FROM rooms r JOIN members m ON m.room_id=r.id JOIN guests g ON m.guest_id=g.id

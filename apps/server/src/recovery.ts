@@ -3,6 +3,7 @@ import type { Game } from "@cidadezinha/engine";
 import {
   startRequest,
   pauseRequest,
+  resumeRequest,
   abandonRequest,
 } from "@cidadezinha/protocol";
 
@@ -36,7 +37,7 @@ async function save(
 ) {
   await db.query("UPDATE rooms SET status=$1 WHERE id=$2", [status, roomId]);
   await db.query(
-    `UPDATE matches SET status=$1,revision=revision+1,private_state=CASE WHEN $1='abandoned' THEN (private_state-'game')||'{"abandoned":true}'::jsonb ELSE private_state END || jsonb_build_object('confirmed',$2::text[]) WHERE id=$3`,
+    `UPDATE matches SET status=$1,revision=revision+1,private_state=CASE WHEN $1='abandoned' THEN (private_state-'game')||'{"abandoned":true}'::jsonb ELSE private_state END - 'pauseId' || CASE WHEN $1='paused' THEN jsonb_build_object('pauseId',CASE WHEN status='paused' THEN private_state->>'pauseId' ELSE gen_random_uuid()::text END) ELSE '{}'::jsonb END || jsonb_build_object('confirmed',$2::text[]) WHERE id=$3`,
     [status, confirmed, id],
   );
 }
@@ -61,7 +62,11 @@ export async function recoveryAction(
     if (!startRequest.safeParse(input).success) return false;
   } else {
     const parsed = (
-      action === "abandon" ? abandonRequest : pauseRequest
+      action === "abandon"
+        ? abandonRequest
+        : action === "resume"
+          ? resumeRequest
+          : pauseRequest
     ).safeParse(input);
     if (!parsed.success) return false;
     const match = (
@@ -71,6 +76,12 @@ export async function recoveryAction(
       )
     ).rows[0];
     if (!match || !online().includes(user.id)) return false;
+    if (
+      action !== "pause" &&
+      (!("pauseId" in parsed.data) ||
+        parsed.data.pauseId !== match.private_state.pauseId)
+    )
+      return false;
     if (action === "pause" && match.status === "active")
       await save(db, roomId, match.id, "paused", []);
     else if (action === "resume" && match.status === "paused") {
@@ -151,6 +162,6 @@ export async function cleanup(pool: Pool) {
 export async function recover(pool: Pool) {
   await cleanup(pool);
   await pool.query(
-    `WITH paused AS (UPDATE matches SET status='paused',revision=revision+1,private_state=private_state-'confirmed' WHERE status IN ('active','paused') RETURNING room_id) UPDATE rooms SET status='paused' FROM paused WHERE id=paused.room_id`,
+    `WITH paused AS (UPDATE matches SET status='paused',revision=revision+1,private_state=(private_state-'confirmed')||jsonb_build_object('pauseId',gen_random_uuid()) WHERE status IN ('active','paused') RETURNING room_id) UPDATE rooms SET status='paused' FROM paused WHERE id=paused.room_id`,
   );
 }
