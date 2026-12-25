@@ -1,4 +1,18 @@
 const entryEn = {
+  pause: "Pause match",
+  pauseHint:
+    "Pause for everyone? Everyone must return and confirm before the game continues.",
+  resume: "Confirm my return",
+  resumeHint:
+    "Come back in this browser. Once all players are online, each person must confirm to resume. Nobody will play a turn for you.",
+  confirmed: "Confirmed",
+  abandon: "Abandon match",
+  abandonHint:
+    "End this match without scores? You cannot resume it. The room and chat will remain available.",
+  abandoned: "Match abandoned",
+  abandonedHint:
+    "The host ended this match without a winner. Your room and messages are still here.",
+
   round: "Round {{n}} of 6",
   ranking: "Behind closed doors",
   business: "Business hours",
@@ -133,6 +147,20 @@ const entryEn = {
   refresh: "Refresh room",
 };
 const entryPt = {
+  pause: "Pausar partida",
+  pauseHint:
+    "Pausar para todos? Cada pessoa precisa voltar e confirmar antes de continuar.",
+  resume: "Confirmar meu retorno",
+  resumeHint:
+    "Volte neste navegador. Quando todos estiverem online, cada pessoa precisa confirmar para retomar. Ninguém jogará por você.",
+  confirmed: "Retorno confirmado",
+  abandon: "Abandonar partida",
+  abandonHint:
+    "Encerrar sem pontuação? Não será possível retomar esta partida. A sala e a conversa continuarão disponíveis.",
+  abandoned: "Partida abandonada",
+  abandonedHint:
+    "O anfitrião encerrou a partida sem vencedor. A sala e as mensagens continuam aqui.",
+
   round: "Rodada {{n}} de 6",
   ranking: "A portas fechadas",
   business: "Hora dos negócios",

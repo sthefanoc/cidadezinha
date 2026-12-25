@@ -211,7 +211,7 @@ function Decisions({
           {t("hand")} ({game.hand.length})
         </button>
       </div>
-      {choice && (
+      {choice && !busy && (
         <dialog
           aria-label={t("confirm")}
           ref={(node) => {
@@ -389,7 +389,7 @@ export function Table({ room, socket, matchId, online, t, rematch }: Props) {
     pending,
     refresh,
     submit,
-  } = useGame(socket, matchId, online);
+  } = useGame(socket, matchId, online, room.guestId, room.roomId);
   const [again, setAgain] = useState(false);
   const [failed, setFailed] = useState(false);
   const [saving, setSaving] = useState(false);
