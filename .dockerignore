@@ -1,0 +1,11 @@
+**
+!package*.json
+!tsconfig*.json
+!apps/
+!apps/**
+!packages/
+!packages/**
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+**/.env*

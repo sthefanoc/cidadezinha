@@ -1,0 +1,51 @@
+#!/bin/sh
+# Run from the repository root. No host ports, production settings or real players.
+set -eu
+candidate=${1:?Provide candidate image}
+rollback=${2:-$candidate}
+db=$(docker run -d --network none -e POSTGRES_PASSWORD=fixture -e POSTGRES_DB=stage postgres:17-alpine)
+app=
+cleanup() {
+  if [ -n "$app" ]; then docker rm -fv "$app" >/dev/null; fi
+  docker rm -fv "$db" >/dev/null
+}
+trap cleanup EXIT
+trap 'exit 1' INT TERM
+for attempt in $(seq 1 45); do
+  if docker exec "$db" pg_isready -q -U postgres -h 127.0.0.1; then break; fi
+  sleep 1
+done
+docker cp ops "$db":/ops
+docker cp db "$db":/db
+run_db() {
+  target=$1
+  shift
+  docker exec -e PGHOST=/var/run/postgresql -e PGUSER=postgres -e PGDATABASE="$target" "$db" /ops/database "$@"
+}
+boot() {
+  app=$(docker run -d --network "container:$db" \
+    -e "DATABASE_URL=postgresql://postgres:fixture@127.0.0.1:5432/$1" \
+    -e PUBLIC_ORIGIN=http://localhost:3000 "$2")
+  docker exec -i "$app" node --input-type=module - "$3" < ops/probe.mjs
+  docker stop "$app" >/dev/null
+  docker rm -v "$app" >/dev/null
+  app=
+}
+run_db stage init
+boot stage "$candidate" seed
+run_db stage check
+run_db stage backup /snapshot
+docker exec "$db" createdb -U postgres restored
+run_db restored restore /snapshot
+if run_db restored restore /snapshot; then echo 'Overwrite guard failed' >&2; exit 1; fi
+fingerprint() {
+  docker exec "$db" psql -X -U postgres -d "$1" -Atc \
+    "SELECT md5((private_state->'game')::text) FROM matches WHERE rules_version='v1' AND revision>=1"
+}
+original=$(fingerprint stage)
+test -n "$original"
+test "$original" = "$(fingerprint restored)"
+boot restored "$rollback" verify
+test "$original" = "$(fingerprint restored)"
+run_db restored check
+echo 'Restored v1 snapshot and validated the rollback image'

@@ -42,3 +42,7 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npx playwright install --with-deps chromium
       - run: npm run browser
+      - name: Rehearse the production image and PostgreSQL restore
+        run: |
+          docker build -t cidadezinha:check .
+          ops/rehearse cidadezinha:check
