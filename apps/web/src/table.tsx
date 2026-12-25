@@ -211,7 +211,7 @@ function Decisions({
           {t("hand")} ({game.hand.length})
         </button>
       </div>
-      {choice && (
+      {choice && !busy && (
         <dialog
           aria-label={t("confirm")}
           ref={(node) => {

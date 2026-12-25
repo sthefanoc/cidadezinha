@@ -70,6 +70,7 @@ export function useGame(socket: Socket, matchId: string, online: boolean) {
         setPending(undefined);
       } catch {
         if (active) {
+          void sync();
           setError("syncError");
           timeout = setTimeout(
             () => setRetry((n) => n + 1),

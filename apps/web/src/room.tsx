@@ -1,5 +1,6 @@
 import type { TFunction } from "i18next";
 import { useEffect, useState } from "react";
+import { Recovery } from "./recovery.js";
 import { Table } from "./table.js";
 import { Lobby } from "./lobby.js";
 import { Chat } from "./chat.js";
@@ -204,8 +205,37 @@ export function RoomEntry({
         setError("");
       }
     });
-    socket.on("disconnect", () => setOnline(false));
-    socket.on("connect_error", () => setOnline(false));
+    function unavailable() {
+      if (!active) return;
+      setView(null);
+      setToken(null);
+      setChannel(null);
+      setOnline(false);
+      setError("unavailable");
+      socket.disconnect();
+    }
+    socket.on("disconnect", (reason) => {
+      if (!active) return;
+      setOnline(false);
+      if (reason === "io server disconnect") unavailable();
+    });
+    socket.on("connect_error", (e) => {
+      if (!active) return;
+      setOnline(false);
+      if (e.message === "UNAVAILABLE") unavailable();
+    });
+    let last = 0;
+    function renew() {
+      if (!active || !socket.connected || Date.now() - last < 300000) return;
+      last = Date.now();
+      void request(`${roomPath(String(roomId))}/activity`, {}).catch((e) => {
+        last = 0;
+        if (failure(e) === "unavailable") unavailable();
+      });
+    }
+    window.addEventListener("pointerdown", renew);
+    window.addEventListener("keydown", renew);
+
     request(roomPath(roomId))
       .then((data) => {
         if (!active) return;
@@ -223,6 +253,8 @@ export function RoomEntry({
       });
     return () => {
       active = false;
+      window.removeEventListener("pointerdown", renew);
+      window.removeEventListener("keydown", renew);
       socket.disconnect();
     };
   }, [roomId, onInside, attempt]);
@@ -264,26 +296,50 @@ export function RoomEntry({
       <section className="playing min-w-0">
         <p className="text-sm font-bold text-clay">
           {t(
-            view.match.status === "paused"
-              ? "paused"
-              : view.match.status === "finished"
-                ? "finished"
-                : "started",
+            view.match.status === "abandoned"
+              ? "abandoned"
+              : view.match.status === "paused"
+                ? "paused"
+                : view.match.status === "finished"
+                  ? "finished"
+                  : "started",
           )}
         </p>
-        <Table
-          key={view.match.id}
+        {!online && (
+          <button
+            className="action"
+            type="button"
+            onClick={() => setAttempt((n) => n + 1)}
+          >
+            {t("refresh")}
+          </button>
+        )}
+        <Recovery
+          key={view.match.id + view.match.status}
           t={t}
-          matchId={view.match.id}
-          room={view}
+          view={view}
           online={online}
-          socket={channel}
-          rematch={() =>
-            request(`${roomPath(view.roomId)}/rematch`, {
-              preset: view.match?.preset,
-            })
+          post={(path, body) =>
+            request(`${roomPath(view.roomId)}/${path}`, body)
           }
         />
+        {view.match.status === "abandoned" ? (
+          <Chat socket={channel} online={online} guest={view.guestId} t={t} />
+        ) : (
+          <Table
+            key={view.match.id}
+            t={t}
+            matchId={view.match.id}
+            room={view}
+            online={online}
+            socket={channel}
+            rematch={() =>
+              request(`${roomPath(view.roomId)}/rematch`, {
+                preset: view.match?.preset,
+              })
+            }
+          />
+        )}
       </section>
     );
   }
