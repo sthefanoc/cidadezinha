@@ -269,9 +269,6 @@ main:has(.playing) h1 {
   .chatting .chat-panel > button {
     background: var(--color-honey);
   }
-  .chatting .tray-tabs button[aria-pressed="true"] {
-    background: transparent;
-  }
 }
 @media (max-width: 599px) {
   main:has(.playing) {

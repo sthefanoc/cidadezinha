@@ -68,7 +68,16 @@ for (const seats of [3, 8])
               if (p === pages[1]) {
                 await button(p, "Chat").click();
                 await expect(p.getByRole("log")).toBeVisible();
+                const pressed = p.locator(
+                  '.tray-tabs button[aria-pressed="true"]',
+                );
+                await expect(pressed).toHaveCount(0);
+                await p.setViewportSize({ width: 1024, height: 780 });
+                await expect(pressed).toHaveText("Town");
+                await p.setViewportSize({ width: 360, height: 780 });
+                await expect(pressed).toHaveCount(0);
                 await button(p, "Town").click();
+                await expect(pressed).toHaveText("Town");
                 await expect(p.getByRole("log")).toHaveCount(0);
               }
               if (p === page) {

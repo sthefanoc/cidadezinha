@@ -7,7 +7,7 @@ import {
   type Action,
 } from "@cidadezinha/protocol";
 import type { TFunction } from "i18next";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import type { Socket } from "socket.io-client";
 import { useGame } from "./use-game.js";
 import { Chat } from "./chat.js";
@@ -158,11 +158,13 @@ function Town(ctx: Context) {
 type Choice = { action: Action; label: string };
 function Decisions({
   ctx,
+  chatOnly,
   closeChat,
   submit,
   busy,
 }: {
   ctx: Context;
+  chatOnly: boolean;
   closeChat: () => void;
   submit: (a: Action) => void;
   busy: boolean;
@@ -194,7 +196,7 @@ function Decisions({
         <button
           type="button"
           className="action"
-          aria-pressed={!hand}
+          aria-pressed={!chatOnly && !hand}
           onClick={() => {
             closeChat();
             setHand(false);
@@ -205,7 +207,7 @@ function Decisions({
         <button
           type="button"
           className="action"
-          aria-pressed={hand}
+          aria-pressed={!chatOnly && hand}
           onClick={() => {
             closeChat();
             setHand(true);
@@ -400,6 +402,12 @@ function Decisions({
   );
 }
 
+const phone = matchMedia("(max-width: 879px)");
+function subscribePhone(update: () => void) {
+  phone.addEventListener("change", update);
+  return () => phone.removeEventListener("change", update);
+}
+
 export function Table({ room, socket, matchId, online, t, rematch }: Props) {
   const {
     view: game,
@@ -408,6 +416,7 @@ export function Table({ room, socket, matchId, online, t, rematch }: Props) {
     refresh,
     submit,
   } = useGame(socket, matchId, online, room.guestId, room.roomId);
+  const narrow = useSyncExternalStore(subscribePhone, () => phone.matches);
   const [chat, setChat] = useState(false);
   const [again, setAgain] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -562,8 +571,9 @@ export function Table({ room, socket, matchId, online, t, rematch }: Props) {
           ) : (
             <Decisions
               key={game.phaseId}
+              chatOnly={chat && narrow}
               closeChat={() => {
-                if (matchMedia("(max-width:879px)").matches) setChat(false);
+                if (narrow) setChat(false);
               }}
               ctx={ctx}
               busy={busy}
