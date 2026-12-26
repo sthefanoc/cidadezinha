@@ -83,3 +83,19 @@ presets, chatting in two languages and starting together. Independent
 review, hosted checks, staging integration and milestone QA remain pending.
 Verify room isolation and host transfer before freezing M1. Starting a
 match locks the roster. The first playable turn depends on M2.
+
+## M2 promotion and M3–M4 checkpoint
+
+At the base of CZ-027, production `8f01e6c33f3921260f92ba5e540e410dccdd121c`
+contains the playable game via [#56](https://github.com/sthefanoc/cidadezinha/pull/56).
+The candidate `59f56e5` passed [staging checks](https://github.com/sthefanoc/cidadezinha/actions/runs/51787676854)
+after #47, #50, #49 and #52 integrated. Seeded 3–8 seat matches and
+three- and eight-seat browser journeys covered scoring and rematch.
+
+Staging `c4f8ba0edfb170463ae483be08f98f00bb27d7b9` added recovery
+service #53. Verify #54 client integration, restart, resume and expiry
+before M3 promotion. For M4, check #55 artwork integration, responsive
+and language QA, and the [simulation report and remote recording sheet](balance.md).
+The 600 simulated matches are independent of the outstanding voluntary
+human session in #32. External deployment and human play remain unverified
+at this checkpoint. Refresh live PRs and checks before assigning work.
