@@ -40,5 +40,10 @@ jobs:
           docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d cidadezinha_test < db/test.sql
       - run: node --test tests/*.integration.mjs
       - run: npm audit --audit-level=high
+      - name: Rehearse the production image and PostgreSQL restore
+        run: |
+          docker build -t cidadezinha:check .
+          ops/rehearse cidadezinha:check
       - run: npx playwright install --with-deps chromium
-      - run: npm run browser
+      # The tests share a service and each may launch up to eight browsers.
+      - run: npm run browser -- --workers=1

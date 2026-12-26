@@ -12,6 +12,8 @@ test("lost acknowledgement, missing decision, unanimous return and abandonment",
   page,
 }) => {
   test.setTimeout(90000);
+  // Fail at the blocked action instead of exhausting the whole journey.
+  page.setDefaultTimeout(15000);
   const other = await browser.newPage({
     locale: "en",
     timezoneId: "America/Sao_Paulo",
@@ -21,6 +23,7 @@ test("lost acknowledgement, missing decision, unanimous return and abandonment",
     timezoneId: "Asia/Tokyo",
     viewport: { width: 360, height: 780 },
   });
+  for (const guest of [other, phone]) guest.setDefaultTimeout(15000);
   const views = [];
   const commands = [];
   let drop;
@@ -69,7 +72,10 @@ test("lost acknowledgement, missing decision, unanimous return and abandonment",
       await expect(button(p, "I’m ready")).toBeVisible();
     }
     const pages = [page, other, phone];
+    // Joining also resets readiness. Wait until the host receives the final roster.
+    await expect(status(page, "Player 1")).toBeVisible();
     await Promise.all(pages.map((p) => button(p, "I’m ready").click()));
+    await expect(button(page, "Start match")).toBeEnabled();
     await confirm(page, "Start match");
     for (const i of [2, 3, 4])
       await page.locator(".roles button").nth(i).click();

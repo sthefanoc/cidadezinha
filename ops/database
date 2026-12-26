@@ -1,0 +1,36 @@
+#!/bin/sh
+# Use explicit libpq settings and a private password file. Never accept a URL on argv.
+set -eu
+umask 077
+: "${PGHOST:?Set PGHOST}" "${PGUSER:?Set PGUSER}" "${PGDATABASE:?Set PGDATABASE}"
+case "$PGDATABASE" in
+  postgres|template0|template1|*[!A-Za-z0-9_]*) echo "Choose a dedicated database with a simple name" >&2; exit 2 ;;
+esac
+sql() { psql -X -w -v ON_ERROR_STOP=1 "$@"; }
+empty() {
+  count=$(sql -Atc "SELECT count(*) FROM pg_class WHERE relnamespace='public'::regnamespace")
+  [ "$count" = 0 ] || { echo "Expected a fresh database" >&2; exit 1; }
+}
+case "${1:-}" in
+  init)
+    empty
+    sql -f "$(dirname "$0")/../db/migrations/001_foundation.sql"
+    ;;
+  backup)
+    target=${2:?Provide a fresh private backup directory}
+    mkdir -m 700 "$target"
+    pg_dump -w --format=custom --file="$target/pending.dump"
+    pg_restore --list "$target/pending.dump" >/dev/null
+    mv "$target/pending.dump" "$target/cidadezinha.dump"
+    ;;
+  restore)
+    empty
+    pg_restore -w --exit-on-error --single-transaction --no-owner --no-privileges \
+      --dbname="$PGDATABASE" "${2:?Provide a trusted backup directory}/cidadezinha.dump"
+    ;;
+  check)
+    sql -c "SELECT rules_version, status, count(*) FROM matches GROUP BY rules_version,status"
+    sql -c "SELECT count(*) AS rooms FROM rooms"
+    ;;
+  *) echo "Usage: ops/database init|check|backup DIRECTORY|restore DIRECTORY" >&2; exit 2 ;;
+esac
