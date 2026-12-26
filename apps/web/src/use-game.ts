@@ -1,6 +1,7 @@
 import {
   gameView,
   gameAck,
+  gameCommand,
   gameSyncResponse,
   type GameCommand,
   type GameView,
@@ -9,9 +10,26 @@ import {
 import type { Socket } from "socket.io-client";
 import { useEffect, useState, useRef } from "react";
 
-export function useGame(socket: Socket, matchId: string, online: boolean) {
+export function useGame(
+  socket: Socket,
+  matchId: string,
+  online: boolean,
+  guestId: string,
+  roomId: string,
+) {
   const [view, setView] = useState<GameView>();
-  const [pending, setPending] = useState<GameCommand>();
+  const key = `pending:${roomId}:${guestId}:${matchId}`;
+  const [pending, setPending] = useState<GameCommand | undefined>(() => {
+    try {
+      const saved = gameCommand.safeParse(
+        JSON.parse(sessionStorage.getItem(key) ?? "null"),
+      );
+      if (saved.success && saved.data.matchId === matchId) return saved.data;
+    } catch {
+      /* Storage may be disabled. Keep retries in memory. */
+    }
+    return undefined;
+  });
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
   const current = useRef<GameView | undefined>(undefined);
@@ -67,9 +85,15 @@ export function useGame(socket: Socket, matchId: string, online: boolean) {
         if ("error" in ack)
           setError(ack.error === "STALE" ? "stale" : "reject");
         else if (ack.commandId !== command.commandId) throw Error();
+        try {
+          sessionStorage.removeItem(key);
+        } catch {
+          /* Storage unavailable. */
+        }
         setPending(undefined);
       } catch {
         if (active) {
+          void sync();
           setError("syncError");
           timeout = setTimeout(
             () => setRetry((n) => n + 1),
@@ -86,18 +110,24 @@ export function useGame(socket: Socket, matchId: string, online: boolean) {
       clearInterval(timer);
       socket.off("game:view", receive);
     };
-  }, [socket, matchId, online, pending, retry]);
+  }, [socket, matchId, online, pending, retry, key]);
   function submit(action: Action) {
     if (!view || pending || !online) return;
     setError("");
-    setPending({
+    const command: GameCommand = {
       matchId,
       commandId: crypto.randomUUID(),
       action,
       ...(action.type === "rank" || action.type === "pledge"
         ? { phaseId: view.phaseId }
         : { expectedRevision: view.revision }),
-    });
+    };
+    try {
+      sessionStorage.setItem(key, JSON.stringify(command));
+    } catch {
+      /* Memory-only retry. */
+    }
+    setPending(command);
   }
   return {
     view,
