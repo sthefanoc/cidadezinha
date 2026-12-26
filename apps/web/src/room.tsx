@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Recovery } from "./recovery.js";
 import { Table } from "./table.js";
 import { Lobby } from "./lobby.js";
@@ -14,12 +14,9 @@ import {
   type RoomView,
 } from "@cidadezinha/protocol";
 
-// Exchange the invitation without retaining it in browser history.
-let invitation = new URLSearchParams(location.hash.slice(1)).get("invite");
-if (location.hash)
-  history.replaceState(null, "", location.pathname + location.search);
-const initialId =
-  invitation === null ? new URLSearchParams(location.search).get("room") : null;
+const initialId = new URLSearchParams(location.hash.slice(1)).has("invite")
+  ? null
+  : new URLSearchParams(location.search).get("room");
 
 class RequestFailure extends Error {}
 async function request(path: string, body?: unknown): Promise<unknown> {
@@ -177,6 +174,7 @@ export function RoomEntry({
   t: TFunction;
   onInside: (inside: boolean) => void;
 }) {
+  const [invitation, setInvitation] = useState<string | null>(null);
   const [roomId, setRoomId] = useState(initialId);
   const [view, setView] = useState<RoomView | null>(null);
   const [token, setToken] = useState<string | null>(null);
@@ -186,6 +184,19 @@ export function RoomEntry({
   const [attempt, setAttempt] = useState(0);
   const [channel, setChannel] = useState<Socket | null>(null);
   const [online, setOnline] = useState(false);
+  useLayoutEffect(() => {
+    // Same-document navigation does not reload the room entry module.
+    function consumeInvite() {
+      const next = new URLSearchParams(location.hash.slice(1)).get("invite");
+      if (next === null) return;
+      history.replaceState(null, "", location.pathname + location.search);
+      setError("");
+      setInvitation(next);
+    }
+    window.addEventListener("hashchange", consumeInvite);
+    consumeInvite();
+    return () => window.removeEventListener("hashchange", consumeInvite);
+  }, []);
   useEffect(() => {
     if (!view) return;
     const prefix = `pending:${view.roomId}:`;
@@ -298,7 +309,7 @@ export function RoomEntry({
         setToken(created.inviteToken);
         id = created.roomId;
       }
-      invitation = null;
+      setInvitation(null);
       history.replaceState(null, "", `/?room=${encodeURIComponent(id)}`);
       setRoomId(id);
     } catch (e) {

@@ -15,12 +15,14 @@ test("private invitation, live roster, seat recovery and revocation", async ({
     locale: "pt-PT",
     viewport: { width: 360, height: 800 },
   });
+  await friend.goto("http://localhost:3187/");
+  await friend.getByLabel("Apelido").fill("Bia");
   await friend.goto(link);
+  await expect(friend.getByLabel("Apelido")).toHaveValue("Bia");
   await expect(
     friend.getByRole("heading", { name: "Você recebeu um convite" }),
   ).toBeVisible();
   expect(new URL(friend.url()).hash).toBe("");
-  await friend.getByLabel("Apelido").fill("Bia");
   await friend.getByRole("button", { name: "Entrar na sala" }).click();
   await expect(friend.getByText("Ana", { exact: true })).toBeVisible();
   await expect(page.getByText("Bia", { exact: true })).toBeVisible();
