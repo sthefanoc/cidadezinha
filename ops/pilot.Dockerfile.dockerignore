@@ -1,0 +1,7 @@
+**
+!db/
+!db/migrations/
+!db/migrations/001_foundation.sql
+!ops/
+!ops/pilot-init
+!ops/pilot.sql

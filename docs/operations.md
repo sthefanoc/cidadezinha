@@ -89,3 +89,35 @@ Verify reviewed task SHAs, required CI, secret hygiene, no unresolved critical o
 ## Rehearsal evidence
 
 [CI run 51789020306](https://github.com/sthefanoc/cidadezinha/actions/runs/51789020306) built the Dockerfile and passed the single-image rehearsal at PR head `1f36091`. A separate local PostgreSQL 17 drill used candidate `2ec29df` and rollback `c4f8ba0`, each compiled after a clean offline install from the unchanged lockfile. The two Node 24.22.3 images used flattened runtime files and read-only host system libraries to fit the worker disk limit. The candidate created an active v1 snapshot with one private ranking. Restoration to an empty database succeeded, a repeat restore was rejected, and the older service paused the restored match on startup. The game snapshot stayed identical and the restored engine projected a private hand and accepted a second ranking in memory. Both HTTP checks passed. This exercises data compatibility across these two builds only. Repeat with the actual release images before a live rollback.
+
+## Private pilot bootstrap
+
+For a dedicated empty PostgreSQL 17 database, a single temporary Railway service
+can run [ops/pilot.Dockerfile](../ops/pilot.Dockerfile) from the reviewed pilot
+commit. Keep its source root at the repository root. Disable retries and public
+networking. Supply secrets only at runtime via private variable references.
+
+- `ADMIN_DATABASE_URL` uses `postgresql://user:password@host:port/database`
+  with a private DNS name, a simple database name and URL-safe credentials.
+  System databases, query strings and percent escapes are unsupported.
+- `APP_PASSWORD` is a fresh random secret of at least 32 URL-safe characters
+  (letters, digits, period, underscore, tilde or hyphen). Only the app and
+  bootstrap job need this password. Keep the administrator URL off the app.
+
+Run once while the app is stopped. A successful job exits zero after applying
+001, creating the cz_app login with DML grants and checking its login. Repeating
+with the same inputs checks a schema marker without changing game rows or
+resetting the login. A pre-existing unmarked schema or role conflict aborts.
+On failure inspect the private database configuration before retrying. Never
+clear a populated database to force initialization. Remove the temporary job
+and its secret references after success. Configure the real app with only its
+cz_app connection URL. Use the regular backup and migration procedure for
+future upgrades.
+
+To validate locally with throwaway data, run the following from the repository
+root. The schema error from the final drift test is expected.
+
+```sh
+docker build -t cz-pilot-test -f ops/pilot.Dockerfile .
+ops/check-pilot cz-pilot-test
+```
