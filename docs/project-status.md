@@ -1,5 +1,55 @@
 # Cidadezinha project status
 
+## M4 friends beta checkpoint
+
+This snapshot supersedes the handoffs below. Refresh [GitHub issues](https://github.com/sthefanoc/cidadezinha/issues)
+and [open pull requests](https://github.com/sthefanoc/cidadezinha/pulls) before resuming.
+
+- Production `254eff8c9cd71da7aedbf20f6f26dd859f60c5d5` contains M3 via
+  [#60](https://github.com/sthefanoc/cidadezinha/pull/60#issuecomment-8082118543).
+  Its tree matches frozen staging `2ec29dfbf4f41a7c55b3fa719bb39f1122f96acd`.
+  [Promotion checks](https://github.com/sthefanoc/cidadezinha/actions/runs/51881933368)
+  passed. See the [production run](https://github.com/sthefanoc/cidadezinha/actions/runs/51882269103).
+- Staging `4553cef133d03b3dec11a0001429f2de260f5c16` adds M4 artwork,
+  phone controls, bilingual rules and the balance report. No public game
+  URL, human playtest or release tag has been verified.
+
+| Scope | Independent approval | Reviewed head | Staging merge and checks |
+| --- | --- | --- | --- |
+| Recovery service | [#53](https://github.com/sthefanoc/cidadezinha/pull/53#issuecomment-8066774286) | `9e90691ca5aea7e0f2c6bc7108cc6c740eb7d840` | [c4f8ba0](https://github.com/sthefanoc/cidadezinha/actions/runs/51788176876) |
+| Recovery client | [#54](https://github.com/sthefanoc/cidadezinha/pull/54#issuecomment-8066950998) | `b2e47b6cb2aeb01662ce9fb12bd56318d4e918bd` | [2ec29df](https://github.com/sthefanoc/cidadezinha/actions/runs/51789354832) |
+| [65 SVGs, #29](https://github.com/sthefanoc/cidadezinha/issues/29) | [#55](https://github.com/sthefanoc/cidadezinha/pull/55#issuecomment-8066873591) | `e07060f756ed6a74e9496e12440e6ea969d97ad9` | [0a1727d](https://github.com/sthefanoc/cidadezinha/actions/runs/51881951841) |
+| Balance simulation | [#59](https://github.com/sthefanoc/cidadezinha/pull/59#issuecomment-8082109719) | `83b8118a8ce0a0eebe5a0457837626f39b44092d` | [a4849ad](https://github.com/sthefanoc/cidadezinha/actions/runs/51881981727) |
+| [Layouts, #30](https://github.com/sthefanoc/cidadezinha/issues/30) and [languages, #31](https://github.com/sthefanoc/cidadezinha/issues/31) | [#57](https://github.com/sthefanoc/cidadezinha/pull/57#issuecomment-8082172368) | `ae776dc8bdd5f93ea5b70cba3260f5dafb66e1a1` | [4553cef](https://github.com/sthefanoc/cidadezinha/actions/runs/51882491606) |
+
+Recovery issues #25–28 are complete. Tests covered duplicate commands,
+private views, restart, fresh pause consent, seat recovery and expiry.
+The illustrated client passed 23 unit tests and eight Chromium tests,
+including phone chat selection and desktop language switching. Independent
+review reproduced all 600 seeded matches without a stalled transition.
+Simulations cannot establish negotiation behavior or actual session time.
+
+### Next gates
+
+1. For [operations #33](https://github.com/sthefanoc/cidadezinha/issues/33),
+   verify integration of [#58](https://github.com/sthefanoc/cidadezinha/pull/58)
+   at reviewed head `5083a1cc625209616aeb2444bc48621777ea773e` and its
+   [container checks](https://github.com/sthefanoc/cidadezinha/actions/runs/51882354724).
+   The local PostgreSQL 17 rollback rehearsal from `2ec29df` to `c4f8ba0`
+   preserved a paused v1 snapshot using reduced images and read-only host
+   libraries. Repeat with the actual candidate and compatible rollback
+   images before deployment.
+2. For [human playtest #32](https://github.com/sthefanoc/cidadezinha/issues/32),
+   freeze a verified staging candidate. Obtain hosting authorization and a
+   spending limit before provisioning a persistent HTTPS service and private
+   database. Invite 3–8 volunteers, check whether they can finish unaided
+   within 30–60 minutes and record aggregate findings using the
+   [playtest sheet](balance.md). Keep room links and private choices out of issues.
+3. For [release #34](https://github.com/sthefanoc/cidadezinha/issues/34),
+   resolve playtest findings and verify final QA. Promote M4 and M5 through
+   separate reviewed branches, verify production and tag the validated
+   release. Record deployment evidence separately from GitHub checks.
+
 ## M-1 historical integration
 
 Historical snapshot before promotion. Refresh [issues](https://github.com/sthefanoc/cidadezinha/issues),
