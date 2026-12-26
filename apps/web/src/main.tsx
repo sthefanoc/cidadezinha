@@ -64,6 +64,13 @@ function App() {
       </fieldset>
       <div className="my-auto py-7 grid gap-8 lg:grid-cols-2 items-center">
         <header className="text-center lg:text-left lg:self-start lg:sticky lg:top-12">
+          <img
+            src="/art/town.svg"
+            alt=""
+            className="panorama"
+            width="1280"
+            height="672"
+          />{" "}
           <p className="text-xs font-bold uppercase tracking-widest">
             {t("game")}
           </p>
@@ -84,12 +91,17 @@ function App() {
           className="w-full max-w-sm self-center mt-8 mb-10"
           aria-live="polite"
         >
+          <div className="deck" aria-hidden="true">
+            {["role", "development", "event"].map((id) => (
+              <img key={id} alt="" src={`/art/${id}Back.svg`} />
+            ))}
+          </div>
           <p className="text-center mb-3 uppercase font-bold tracking-widest text-xs">
             {t("sample")}
           </p>
           <article className="bg-paper border-2 border-ink rounded-3xl overflow-hidden shadow-[0_6px_0_#273931]">
             <img
-              src="/bakery.svg"
+              src="/art/designs/bakery.svg"
               width="380"
               height="200"
               alt=""
