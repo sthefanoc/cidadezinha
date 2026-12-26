@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+image=${1:?Supply the local pilot image}
+db=$(docker run -d --network none -e POSTGRES_DB=pilot -e POSTGRES_PASSWORD=disposable postgres:17-alpine)
+trap 'docker rm -fv "$db" >/dev/null' EXIT
+for i in $(seq 1 30); do
+  docker exec "$db" pg_isready -h 127.0.0.1 -U postgres -d pilot >/dev/null && break
+  sleep 1
+done
+export ADMIN_DATABASE_URL=postgresql://postgres:disposable@127.0.0.1:5432/pilot
+export APP_PASSWORD=only-for-local-regression-testing-123
+run() { docker run --rm --network "container:$db" -e ADMIN_DATABASE_URL -e APP_PASSWORD "$image"; }
+sql() { docker exec "$db" psql -X -U postgres -d pilot -At -v ON_ERROR_STOP=1 -c "$1"; }
+run
+sql "INSERT INTO guests VALUES ('g','digest',now())"
+run
+[ "$(sql 'SELECT count(*) FROM guests')" = 1 ]
+[ "$(sql "SELECT has_table_privilege('cz_app','guests','TRUNCATE')")" = f ]
+sql 'ALTER TABLE guests ADD COLUMN unexpected text'
+if run; then echo "Accepted drift" >&2; exit 1; fi
+[ "$(sql 'SELECT count(*) FROM guests')" = 1 ]
+echo 'Pilot tests passed.'
