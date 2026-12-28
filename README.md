@@ -1,8 +1,12 @@
 # Cidadezinha
 
-**Uma cidade pequena. Grandes ambições.** Build a neighborhood, negotiate with friends and vote on shared projects in a Brazilian town. The game runs for six rounds with 3–8 people in a private browser room. Each player can switch between Brazilian Portuguese and English.
+**Uma cidade pequena. Grandes ambições.** Construa seu bairro, negocie com os amigos e vote em projetos para a cidade. Jogue com 3 a 8 pessoas em uma sala privada. Vence quem tiver mais prestígio ao fim de seis rodadas.
 
-[Como jogar · How to play](docs/players.md) · [Operator guide](docs/operations.md) · [Development](docs/setup.md) · [Project status](docs/project-status.md)
+Build a neighborhood, negotiate with friends and vote on shared projects in a Brazilian town. The game runs for six rounds with 3–8 people in a private browser room. Each player can switch between Brazilian Portuguese and English.
+
+**[Manual ilustrado em português](docs/manual-pt-BR.md)** · **[Illustrated guide in English](docs/manual-en.md)** · [Guia rápido / Quick start](docs/players.md)
+
+[Operator guide](docs/operations.md) · [Development](docs/setup.md) · [Project status](docs/project-status.md)
 
 ## Run locally
 
