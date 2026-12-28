@@ -200,13 +200,13 @@ function RoundWalkthrough({ locale, t }: { locale: Locale; t: TFunction }) {
   }, [reducedMotion]);
 
   useEffect(() => {
-    if (!playing || reducedMotion) return;
+    if (!playing) return;
     const nextPhase = ((phase + 1) % 5) as PhaseIndex;
     const timer = window.setTimeout(() => {
       setPhase(nextPhase);
     }, STEP_DURATION_MS);
     return () => window.clearTimeout(timer);
-  }, [playing, reducedMotion, phase]);
+  }, [playing, phase]);
 
   function choosePhase(next: PhaseIndex, focusTab = false) {
     setPlaying(false);

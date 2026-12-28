@@ -202,6 +202,23 @@ test("mobile 360x800 with prefers-reduced-motion starts paused, keeps >=44px tar
       mobile.getByRole("tab", { name: /Gazeta da manhã/ }),
     ).toHaveAttribute("aria-selected", "true");
 
+    // Explicit Play under reduced-motion advances discrete steps without CSS progress motion, and Pause halts
+    await playBtn.click();
+    const pauseBtn = mobile.getByRole("button", {
+      name: "Pausar demonstração",
+    });
+    await expect(pauseBtn).toBeVisible();
+    await expect(mobile.locator(".walkthrough-progress")).toHaveCount(0);
+    await expect(
+      mobile.getByRole("tab", { name: /Papéis secretos/ }),
+    ).toHaveAttribute("aria-selected", "true", { timeout: 7000 });
+    await pauseBtn.click();
+    await expect(playBtn).toBeVisible();
+    await mobile.waitForTimeout(4800);
+    await expect(
+      mobile.getByRole("tab", { name: /Papéis secretos/ }),
+    ).toHaveAttribute("aria-selected", "true");
+
     // Keyboard focus-visible ring is visible
     const howLink = mobile.getByRole("link", { name: "Como funciona" });
     await mobile.keyboard.press("Tab");
