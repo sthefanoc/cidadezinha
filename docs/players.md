@@ -6,7 +6,7 @@
 
 ## Português
 
-Na primeira partida, acompanhe [a rodada de Ana no manual ilustrado](manual-pt-BR.md). Veja como ela usa o poder do Prefeito para ganhar uma moeda extra com o Coreto. O manual também explica os 10 personagens, as 30 construções, as 15 manchetes e o cálculo do prestígio.
+Na primeira partida, acompanhe [a rodada de Ana no manual ilustrado](manual-pt-BR.md#sua-primeira-rodada). Veja como ela usa o poder do Prefeito para ganhar uma moeda extra com o Coreto. O manual também explica os 10 personagens, as 30 construções, as 15 manchetes e o cálculo do prestígio.
 
 1. Abra o site no navegador do celular ou computador. Selecione Português e escolha um apelido. Crie uma sala privada e compartilhe o convite apenas com o grupo. Quem recebeu o link deve abri-lo e entrar antes de recarregar a página. O anfitrião pode revogar o convite ou gerar outro.
 2. Guarde o endereço da sala no mesmo navegador. Limpar os cookies ou fechar uma sessão anônima pode fazer você perder seu lugar. Um convite ou apelido não recupera o acesso. A sala expira após 30 dias sem atividade.
@@ -19,7 +19,7 @@ Se cair a conexão, volte pelo mesmo navegador. Quando houver uma pausa, todos p
 
 ## English
 
-For your first game, [play through Ana’s example round](manual-en.md) to see how she earns an extra coin from the Bandstand with the Mayor’s power. The guide also covers all 10 roles, 30 buildings and 15 headlines, plus a worked scoring example.
+For your first game, [play through Ana’s example round](manual-en.md#play-your-first-round-with-ana) to see how she earns an extra coin from the Bandstand with the Mayor’s power. The guide also covers all 10 roles, 30 buildings and 15 headlines, plus a worked scoring example.
 
 1. Choose English and a nickname on your phone or computer. Create a private room and send the invitation privately. Open an invitation and join before reloading. A host can revoke the link or generate another. See [room entry](room-entry.md).
 2. Bookmark the room in the same browser profile. Clearing cookies or closing a private session can lose your seat. A nickname or invitation cannot recover it. Inactive rooms expire after 30 days.
