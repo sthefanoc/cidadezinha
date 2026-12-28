@@ -401,19 +401,24 @@ export function RoomEntry({
               aria-describedby="cookie"
             />
           </label>
-          <p id="cookie" className="text-sm">
-            {t("warning")}
-          </p>
           <button className="action primary" type="submit" disabled={busy}>
             {t(busy ? "busy" : invitation === null ? "start" : "join")}
           </button>
-          {invitation === null ? (
-            <p className="text-sm text-center">{t("hint")}</p>
-          ) : (
-            <a className="underline py-2" href="/">
-              {t("back")}
-            </a>
-          )}
+          <div className="grid gap-2 border-t border-ink/15 pt-3 text-sm text-ink/80">
+            {invitation === null ? (
+              <p>{t("hint")}</p>
+            ) : (
+              <a
+                className="underline py-2 inline-flex items-center min-h-11 font-semibold text-ink"
+                href="/"
+              >
+                {t("back")}
+              </a>
+            )}
+            <p id="cookie" className="text-xs sm:text-sm leading-snug">
+              {t("warning")}
+            </p>
+          </div>
         </form>
       ) : view ? (
         <>
