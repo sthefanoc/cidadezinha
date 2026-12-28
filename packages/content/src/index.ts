@@ -307,12 +307,307 @@ export const bakery = {
   income: 1,
 } as const;
 
+const landingEn = {
+  landingNav: "Town guide",
+  howItWorksCta: "How it works",
+  seeRoundCta: "Watch a round",
+  browseTownCta: "Browse cards",
+
+  howKicker: "Rules v1 · 6 rounds · No account needed",
+  howTitle: "How Cidadezinha works",
+  howLead:
+    "Each friend runs a neighborhood in the same Brazilian town. Read the morning paper, negotiate public works, and finish the sixth night with the most prestige.",
+
+  pillarGoalBadge: "Goal · 6 rounds",
+  pillarGoalTitle: "Most prestige after Night 6 wins",
+  pillarGoalBody:
+    "Coins buy opportunities but have no final value—and tied leaders share victory. Build your score from four sources:",
+  pillarGoalBuildings:
+    "Constructed buildings (★ 1–6 printed on each card in your neighborhood)",
+  pillarGoalCouncil:
+    "Approved Town Council projects (+2 ★ to every contributor)",
+  pillarGoalDiversity:
+    "Neighborhood diversity (+1 ★ per distinct category, up to +6 ★)",
+  pillarGoalJournalist:
+    "Journalist scoops (+1 ★ when any rival currently holds 2+ evidence)",
+
+  pillarFlowBadge: "No dice · 5 phases",
+  pillarFlowTitle: "Secret roles and table talk",
+  pillarFlowBody:
+    "Every round follows five clear steps. Rotating first-seat priority settles role ties, and promises in chat are never enforced:",
+  pillarFlowStep1:
+    "Morning Gazette reveals one public headline and tonight’s bonus coin rule.",
+  pillarFlowStep2:
+    "Behind closed doors, everyone secretly ranks 3 of the 10 town roles.",
+  pillarFlowStep3:
+    "Business hours grant +2 coins and +1 card to use your power and build once.",
+  pillarFlowStep4:
+    "Town Council holds a simultaneous secret vote of 0 or 1 coin.",
+  pillarFlowStep5:
+    "Night pays operating income, awards bonuses, and converts evidence into scandals.",
+
+  pillarRiskBadge: "Economy & risk",
+  pillarRiskTitle: "Clean shops vs. Underworld scandals",
+  pillarRiskBody:
+    "Fast cash leaves a trail. Decide whether steady shopkeeping or risky side deals fit your hand before inspectors and reporters act:",
+  pillarRiskClean: "Steady +1 coin every operating night with zero evidence.",
+  pillarRiskShady:
+    "+2 coins and +1 evidence every operating night. Can be suspended by the Police Chief.",
+  pillarRiskScandal:
+    "Every 3 evidence tokens convert at night into a permanent −2 ★ scandal penalty.",
+
+  walkKicker: "Interactive tutorial · Ana’s Round 1",
+  walkTitle: "A round in town",
+  walkLead:
+    "Step through Ana, Beto, and Clara’s opening Tutorial round—from morning headline to night settlement.",
+  walkTabsLabel: "Five phases of a round",
+  walkPlay: "Play walkthrough",
+  walkPause: "Pause walkthrough",
+  walkPrev: "Previous phase",
+  walkNext: "Next phase",
+  walkStepCounter: "Phase {{current}} of 5",
+
+  walkTab1: "Morning Gazette",
+  walkTab2: "Secret Roles",
+  walkTab3: "Business Hours",
+  walkTab4: "Town Council",
+  walkTab5: "Night Settlement",
+
+  walkLedgerLabel: "Ana’s Round 1 ledger",
+  walkEvidenceMeter: "{{count}} / 3 evidence",
+  walkHandCount_one: "{{count}} card in hand",
+  walkHandCount_other: "{{count}} cards in hand",
+
+  walkP1Title: "1. Morning paper sets tonight’s opportunity",
+  walkP1Body:
+    "Ana starts in the First seat with 6 coins and 3 private cards, including a Bandstand. Today’s festival headline pays 1 bonus coin tonight to anyone with an operating Entertainment venue.",
+  walkP1PlanLabel: "Ana’s opening plan",
+  walkP1PlanText:
+    "Bandstand costs 2 coins, scores ★ 2, and qualifies for tonight’s June festival coin.",
+
+  walkP2Title: "2. Behind closed doors: rank three roles in secret",
+  walkP2Body:
+    "Everyone privately orders three distinct roles. Because Ana holds First seat this round, she receives her first pick—Mayor—kept secret in My hand until her turn starts.",
+  walkP2Choice: "Choice #{{rank}}",
+  walkP2Assigned: "Assigned to Ana",
+  walkP2SecretRivals: "Rivals’ rankings stay hidden",
+  walkP2TieNote:
+    "If Beto also ranked Mayor first, seat order gives him his highest remaining choice.",
+
+  walkP3Title: "3. Business hours: allowance, power, and build",
+  walkP3Body:
+    "Ana’s turn reveals Mayor and grants +2 coins (6 → 8) plus +1 card. She uses the Mayor’s power on Entertainment, then builds Bandstand for 2 coins—ending her turn with 6 coins and ★ 3.",
+  walkP3StepAllowance: "+2 coins & +1 card",
+  walkP3StepAllowanceNote: "Automatic start-of-turn allowance (6 → 8 coins)",
+  walkP3StepPower: "Mayor names Entertainment",
+  walkP3StepPowerNote:
+    "+1 coin tonight for everyone who built in Entertainment this round",
+  walkP3StepBuild: "Builds Bandstand (−2 coins)",
+  walkP3StepBuildNote:
+    "★ 2 building + ★ 1 first category = ★ 3 (6 coins remaining)",
+  walkP3Neighbors: "Meanwhile around the square",
+  walkP3BetoTurn: "opens a clean Commerce shop",
+  walkP3ClaraTurn: "opens a high-cash Underworld business",
+
+  walkP4Title: "4. Town Council: table talk and simultaneous ballots",
+  walkP4Body:
+    "With 3 players, 2 votes pass the public project. Ana makes an offer in chat, then everyone pledges 0 or 1 coin in secret. Ana and Beto contribute, passing the project 2–1!",
+  walkP4ChatAna: "I’ll pay for the project if one of you joins me.",
+  walkP4ChatBeto: "Count me in! Let’s secure those 2 prestige points.",
+  walkP4BallotBox: "Simultaneous reveal · 2 of 3 votes",
+  walkP4VotedYes: "−1 coin → +2 ★ & +1 coin",
+  walkP4VotedNo: "0 coins → 0 ★ & +1 coin",
+  walkP4Outcome:
+    "Ana spends 1 coin and receives 1 coin back (still 6 coins) while climbing from ★ 3 to ★ 5.",
+
+  walkP5Title: "5. Night settlement: clean bonuses vs. scandal trails",
+  walkP5Body:
+    "Bandstand has no fixed income, so Ana collects +1 coin from the June festival and +1 coin from Mayor—finishing Round 1 with 8 coins, ★ 5 prestige, and 0 evidence.",
+  walkP5AnaCardTitle: "Ana’s verified Round 1 total",
+  walkP5Formula:
+    "6 start + 2 turn − 2 Bandstand − 1 pledge + 1 council + 1 festival + 1 Mayor = 8 coins",
+  walkP5PrestigeFormula:
+    "★ 2 Bandstand + ★ 1 first category + ★ 2 council = ★ 5 prestige",
+  walkP5RivalTitle: "Across town: Clara’s Underworld payout",
+  walkP5RivalBody:
+    "Clara’s Speakeasy pays +2 coins tonight, but adds +1 evidence token (1 / 3). Reaching 3 evidence triggers a permanent −2 ★ scandal—and holding 2+ lets a Journalist score +1 ★.",
+  walkP5ScandalRule: "Scandal meter: 3 evidence = −2 ★",
+
+  catalogKicker: "Complete v1 card set · 65 original illustrations",
+  catalogTitle: "Browse the town catalog",
+  catalogLead:
+    "Inspect every development, town role, and morning headline in Rules v1 before opening your private room.",
+  catalogDecksLabel: "Card decks",
+  catalogDeckDevelopments: "Developments ({{count}})",
+  catalogDeckRoles: "Town Roles ({{count}})",
+  catalogDeckHeadlines: "Gazette Headlines ({{count}})",
+  catalogFilterLabel: "Filter developments by category",
+  catalogAllCategories: "All ({{count}})",
+  catalogNoIncome: "No recurring night income — scores full printed prestige.",
+  catalogOncePerTurn: "Optional power · Once on your turn",
+  catalogHeadlineBonus: "+1 coin at night",
+  catalogTriggerOwner: "Own operating",
+  catalogTriggerBuilder: "Build this round",
+  catalogTriggerCouncil: "Council pledge",
+  catalogTriggerDiversity: "3+ categories",
+  catalogTriggerQuiet: "No build this round",
+};
+
+const landingPt = {
+  landingNav: "Guia da cidade",
+  howItWorksCta: "Como funciona",
+  seeRoundCta: "Ver uma rodada",
+  browseTownCta: "Explorar cartas",
+
+  howKicker: "Regras v1 · 6 rodadas · Sem cadastro",
+  howTitle: "Como Cidadezinha funciona",
+  howLead:
+    "Cada pessoa administra um bairro na mesma cidade brasileira. Leia a manchete da manhã, negocie obras públicas e termine a sexta noite com mais prestígio.",
+
+  pillarGoalBadge: "Objetivo · 6 rodadas",
+  pillarGoalTitle: "Mais prestígio após a 6ª noite vence",
+  pillarGoalBody:
+    "Moedas compram oportunidades, mas valem zero no fim — e empates na liderança dividem a vitória. Some prestígio de quatro fontes:",
+  pillarGoalBuildings:
+    "Construções no bairro (★ 1 a 6 impressos em cada carta construída)",
+  pillarGoalCouncil:
+    "Projetos aprovados na Câmara (+2 ★ para cada contribuinte)",
+  pillarGoalDiversity:
+    "Diversidade do bairro (+1 ★ por categoria diferente, até +6 ★)",
+  pillarGoalJournalist:
+    "Furos de Jornalista (+1 ★ se algum rival já tiver 2+ provas)",
+
+  pillarFlowBadge: "Sem dados · 5 fases",
+  pillarFlowTitle: "Papéis secretos e conversa livre",
+  pillarFlowBody:
+    "Toda rodada segue cinco etapas claras. A prioridade gira pela mesa para desempatar papéis, e promessas no chat não obrigam ninguém:",
+  pillarFlowStep1:
+    "Gazeta da manhã revela uma manchete pública e a condição da moeda extra.",
+  pillarFlowStep2:
+    "A portas fechadas, todos ordenam em segredo 3 dos 10 papéis da cidade.",
+  pillarFlowStep3:
+    "Hora dos negócios dá +2 moedas e +1 carta para usar poder e construir uma vez.",
+  pillarFlowStep4:
+    "Câmara municipal faz uma votação secreta e simultânea de 0 ou 1 moeda.",
+  pillarFlowStep5:
+    "Noite paga a renda, entrega bônus e converte provas acumuladas em escândalos.",
+
+  pillarRiskBadge: "Economia e risco",
+  pillarRiskTitle: "Comércio limpo vs. escândalos do Submundo",
+  pillarRiskBody:
+    "Dinheiro rápido deixa rastros. Decida entre crescer com segurança ou arriscar negócios clandestinos antes que a polícia e a imprensa apareçam:",
+  pillarRiskClean:
+    "Renda firme de +1 moeda por noite em funcionamento, sem gerar provas.",
+  pillarRiskShady:
+    "+2 moedas e +1 prova por noite em funcionamento. Pode ser suspenso pelo Delegado.",
+  pillarRiskScandal:
+    "Cada grupo de 3 provas vira à noite um escândalo permanente de −2 ★.",
+
+  walkKicker: "Tutorial interativo · 1ª rodada da Ana",
+  walkTitle: "Uma rodada na cidade",
+  walkLead:
+    "Acompanhe a rodada de abertura de Ana, Beto e Clara no modo Tutorial — da manchete da manhã à liquidação da noite.",
+  walkTabsLabel: "Cinco fases de uma rodada",
+  walkPlay: "Reproduzir demonstração",
+  walkPause: "Pausar demonstração",
+  walkPrev: "Fase anterior",
+  walkNext: "Próxima fase",
+  walkStepCounter: "Fase {{current}} de 5",
+
+  walkTab1: "Gazeta da manhã",
+  walkTab2: "Papéis secretos",
+  walkTab3: "Hora dos negócios",
+  walkTab4: "Câmara municipal",
+  walkTab5: "Liquidação da noite",
+
+  walkLedgerLabel: "Resumo da 1ª rodada da Ana",
+  walkEvidenceMeter: "{{count}} / 3 provas",
+  walkHandCount_one: "{{count}} carta na mão",
+  walkHandCount_many: "{{count}} cartas na mão",
+  walkHandCount_other: "{{count}} cartas na mão",
+
+  walkP1Title: "1. A notícia da manhã abre a oportunidade",
+  walkP1Body:
+    "Ana começa na Primeira posição com 6 moedas e 3 cartas na mão, incluindo um Coreto. A manchete da Festa Junina paga 1 moeda extra à noite para quem tiver uma construção de Lazer em funcionamento.",
+  walkP1PlanLabel: "Plano inicial da Ana",
+  walkP1PlanText:
+    "O Coreto custa 2 moedas, vale ★ 2 e já garante a moeda extra da Festa Junina à noite.",
+
+  walkP2Title: "2. A portas fechadas: escolha três papéis em segredo",
+  walkP2Body:
+    "Todos ordenam três papéis diferentes em segredo. Como Ana está na Primeira posição nesta rodada, ela recebe sua 1ª opção — Prefeito — guardada em Minha mão até sua vez começar.",
+  walkP2Choice: "{{rank}}ª opção",
+  walkP2Assigned: "Entregue para Ana",
+  walkP2SecretRivals: "Escolhas dos rivais ficam ocultas",
+  walkP2TieNote:
+    "Se Beto também colocou Prefeito em 1º, a ordem da mesa entrega a opção mais alta ainda livre da lista dele.",
+
+  walkP3Title: "3. Hora dos negócios: turno, poder e construção",
+  walkP3Body:
+    "Na vez da Ana, o Prefeito é revelado e ela recebe +2 moedas (6 → 8) e +1 carta. Ela usa o poder do Prefeito em Lazer e constrói o Coreto por 2 moedas — encerrando o turno com 6 moedas e ★ 3.",
+  walkP3StepAllowance: "+2 moedas e +1 carta",
+  walkP3StepAllowanceNote: "Ganho automático ao abrir o turno (6 → 8 moedas)",
+  walkP3StepPower: "Prefeito escolhe Lazer",
+  walkP3StepPowerNote:
+    "+1 moeda à noite para quem construiu em Lazer nesta rodada",
+  walkP3StepBuild: "Constrói Coreto (−2 moedas)",
+  walkP3StepBuildNote:
+    "★ 2 da obra + ★ 1 da primeira categoria = ★ 3 (ficam 6 moedas)",
+  walkP3Neighbors: "Enquanto isso ao redor da praça",
+  walkP3BetoTurn: "abre uma loja limpa de Comércio",
+  walkP3ClaraTurn: "abre um negócio clandestino do Submundo",
+
+  walkP4Title: "4. Câmara municipal: negociação e voto simultâneo",
+  walkP4Body:
+    "Em 3 pessoas, 2 votos aprovam o projeto público. Ana propõe um acordo na conversa e todos votam 0 ou 1 moeda em segredo. Ana e Beto contribuem, aprovando a obra por 2 a 1!",
+  walkP4ChatAna: "Eu pago a obra se mais alguém entrar comigo.",
+  walkP4ChatBeto: "Tô dentro! Vamos garantir esses 2 pontos de prestígio.",
+  walkP4BallotBox: "Revelação simultânea · 2 de 3 votos",
+  walkP4VotedYes: "−1 moeda → +2 ★ e +1 moeda",
+  walkP4VotedNo: "0 moedas → 0 ★ e +1 moeda",
+  walkP4Outcome:
+    "Ana gasta 1 moeda e recebe 1 moeda de volta (continua com 6 moedas), subindo de ★ 3 para ★ 5.",
+
+  walkP5Title: "5. Liquidação da noite: bônus limpos vs. rastro de escândalos",
+  walkP5Body:
+    "O Coreto não paga renda fixa, mas Ana recebe +1 moeda da Festa Junina e +1 moeda do Prefeito — fechando a 1ª rodada com 8 moedas, ★ 5 de prestígio e 0 provas.",
+  walkP5AnaCardTitle: "Conta final da Ana na 1ª rodada",
+  walkP5Formula:
+    "6 iniciais + 2 turno − 2 Coreto − 1 voto + 1 Câmara + 1 Festa Junina + 1 Prefeito = 8 moedas",
+  walkP5PrestigeFormula:
+    "★ 2 Coreto + ★ 1 primeira categoria + ★ 2 Câmara = ★ 5 de prestígio",
+  walkP5RivalTitle: "Do outro lado da praça: a noite clandestina da Clara",
+  walkP5RivalBody:
+    "O Bar clandestino da Clara rende +2 moedas nesta noite, mas acrescenta +1 prova (1 / 3). Juntar 3 provas causa um escândalo permanente de −2 ★ — e ter 2+ permite ao Jornalista ganhar +1 ★.",
+  walkP5ScandalRule: "Medidor de escândalo: 3 provas = −2 ★",
+
+  catalogKicker: "Baralho completo v1 · 65 ilustrações originais",
+  catalogTitle: "Explore o catálogo da cidade",
+  catalogLead:
+    "Confira todas as construções, personagens e manchetes das Regras v1 antes de abrir sua sala privada.",
+  catalogDecksLabel: "Baralhos da cidade",
+  catalogDeckDevelopments: "Construções ({{count}})",
+  catalogDeckRoles: "Papéis ({{count}})",
+  catalogDeckHeadlines: "Manchetes ({{count}})",
+  catalogFilterLabel: "Filtrar construções por categoria",
+  catalogAllCategories: "Todas ({{count}})",
+  catalogNoIncome: "Sem renda fixa à noite — vale todo o prestígio impresso.",
+  catalogOncePerTurn: "Poder opcional · Uma vez no seu turno",
+  catalogHeadlineBonus: "+1 moeda à noite",
+  catalogTriggerOwner: "Ter em funcionamento",
+  catalogTriggerBuilder: "Construir nesta rodada",
+  catalogTriggerCouncil: "Voto na Câmara",
+  catalogTriggerDiversity: "3+ categorias",
+  catalogTriggerQuiet: "Sem obra na rodada",
+};
+
 export const locales = {
   en: {
     label: "English",
     translation: {
       language: "Language",
       ...entryEn,
+      ...landingEn,
       sample: "Development preview",
       commerce: "Commerce",
       bakery: "Bakery",
@@ -332,6 +627,7 @@ export const locales = {
     translation: {
       language: "Idioma",
       ...entryPt,
+      ...landingPt,
       sample: "Prévia de construção",
       commerce: "Comércio",
       bakery: "Padaria",

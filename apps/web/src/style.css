@@ -64,24 +64,6 @@ button:focus-visible {
 main:has(.playing) .panorama {
   display: none;
 }
-.deck {
-  display: flex;
-  justify-content: center;
-  margin: 0 auto 1.5rem;
-}
-.deck img {
-  width: 22%;
-  transform: rotate(-12deg);
-  border-radius: 8%;
-  box-shadow: 0 4px 5px #0004;
-}
-.deck img:nth-child(2) {
-  transform: translateY(-12%);
-  z-index: 1;
-}
-.deck img:nth-child(3) {
-  transform: rotate(12deg);
-}
 :focus-visible {
   outline: 3px solid #174e88;
   outline-offset: 3px;
