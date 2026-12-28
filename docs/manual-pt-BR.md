@@ -343,8 +343,10 @@ Cada categoria conta uma única vez. Uma segunda carta de Comércio soma o prest
 
 **Como voltar?** Abra o endereço salvo da sala no mesmo perfil de navegador. Aguarde a reconexão e confira o **Registro da cidade**. Quando todos estiverem conectados, cada pessoa precisa selecionar **Confirmar meu retorno**. Uma nova pausa pede novas confirmações. A sala expira após 30 dias sem atividade. Confira a data indicada na tela ao combinar a volta.
 
+**A jogada parece travada?** Enquanto aparecer **Verificando sua jogada…**, aguarde a reconexão. Confira o **Registro da cidade** e sua mão. Se a partida avançou, escolha entre as opções disponíveis agora.
+
 **E se o anfitrião cair?** Após 60 segundos de ausência, o controle passa para a pessoa conectada elegível que entrou primeiro na sala. A troca de anfitrião não substitui o jogador ausente. Se não for possível reunir todos, o anfitrião pode usar **Abandonar partida** durante a pausa e confirmar. Essa decisão é irreversível e encerra a partida sem declarar vencedor.
 
 **Querem jogar outra?** Após o resultado ou o abandono, o anfitrião escolhe **Jogar de novo** e confirma. A sala e a conversa continuam. A nova partida tem outra distribuição de cartas e lugares, sem transferir pontuação ou escolhas privadas. Confiram as regras e marquem **Estou pronto** novamente.
 
-[Voltar ao sumário](#neste-manual) · [Manual em inglês](manual-en.md)
+[Voltar ao sumário](#neste-manual) · [Manual em inglês](manual-en.md) · [Créditos das ilustrações](artwork.md)

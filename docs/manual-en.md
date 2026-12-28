@@ -130,61 +130,61 @@ Role choices last one round. The same role can return next round, but only one p
 
 ### Mayor · Prefeito
 
-<img src="../apps/web/public/art/roles/mayor.svg" alt="" width="96">
+<img src="../apps/web/public/art/roles/mayor.svg" alt="Mayor" width="96">
 
 **Choose a category. Tonight, everyone who built in it this round earns one coin, even if they built earlier.** Check who already built before naming a category. You can reward your own planned build and offer a rival a reason to back the project.
 
 ### Councilor · Vereador
 
-<img src="../apps/web/public/art/roles/councilor.svg" alt="" width="96">
+<img src="../apps/web/public/art/roles/councilor.svg" alt="Councilor" width="96">
 
 **Add one bank vote to the project. It awards no personal points and leaves the majority threshold unchanged.** At a four-player table, two contributors and the bank vote are enough. You can still contribute your own coin for prestige.
 
 ### Police Chief · Delegado
 
-<img src="../apps/web/public/art/roles/policeChief.svg" alt="" width="96">
+<img src="../apps/web/public/art/roles/policeChief.svg" alt="Police Chief" width="96">
 
 **Suspend one rival underworld business for tonight.** Choose a specific building. The owner loses two coins of income but also avoids one evidence token, which might save them from scandal.
 
 ### Judge · Juiz
 
-<img src="../apps/web/public/art/roles/judge.svg" alt="" width="96">
+<img src="../apps/web/public/art/roles/judge.svg" alt="Judge" width="96">
 
 **Lift one suspension.** You can restore your own business or a rival’s. Without an existing suspension you cannot use this power, so check how late you act.
 
 ### Banker · Banqueiro
 
-<img src="../apps/web/public/art/roles/banker.svg" alt="" width="96">
+<img src="../apps/web/public/art/roles/banker.svg" alt="Banker" width="96">
 
 **Give another player two bank coins. If they contribute, collect three bank coins tonight.** The money comes from the bank. Look for someone short of a coin who wants the council points. Their pledge pays you even if the project fails.
 
 ### Contractor · Empreiteiro
 
-<img src="../apps/web/public/art/roles/contractor.svg" alt="" width="96">
+<img src="../apps/web/public/art/roles/contractor.svg" alt="Contractor" width="96">
 
 **Pay two coins less for infrastructure this turn, down to zero.** A Bus stop becomes free. A Bridge costs two coins instead of four and still scores four building points.
 
 ### Journalist · Jornalista
 
-<img src="../apps/web/public/art/roles/journalist.svg" alt="" width="96">
+<img src="../apps/web/public/art/roles/journalist.svg" alt="Journalist" width="96">
 
 **Gain one prestige if any rival now has at least two evidence tokens.** The check happens when you act. One rival with two tokens qualifies. Two rivals with one each do not. Several qualifying rivals still give only one point.
 
 ### Bar Owner · Dono do Boteco
 
-<img src="../apps/web/public/art/roles/barOwner.svg" alt="" width="96">
+<img src="../apps/web/public/art/roles/barOwner.svg" alt="Bar Owner" width="96">
 
 **Peek at tomorrow’s headline in private. In round six, take one coin instead.** Use the preview to decide whether to save a card for tomorrow. Your use of the power is public, but the next headline stays private.
 
 ### Crime Boss · Chefão
 
-<img src="../apps/web/public/art/roles/crimeBoss.svg" alt="" width="96">
+<img src="../apps/web/public/art/roles/crimeBoss.svg" alt="Crime Boss" width="96">
 
 **Take three coins and two evidence tokens now.** With one token already, taking the cash guarantees at least one scandal tonight. Compare the extra prestige you can build with the two-point penalty.
 
 ### Smuggler · Contrabandista
 
-<img src="../apps/web/public/art/roles/smuggler.svg" alt="" width="96">
+<img src="../apps/web/public/art/roles/smuggler.svg" alt="Smuggler" width="96">
 
 **Take one evidence token to reduce this turn’s build cost by two coins, down to zero.** Any category qualifies. With two tokens already, the discount triggers a scandal tonight. Check that you actually want to build before accepting the risk.
 
@@ -196,87 +196,87 @@ A Bakery and a Corner bar together pay two coins per night, but they give only o
 
 ### Commerce
 
-<img src="../apps/web/public/art/categories/commerce.svg" alt="" width="46">
+<img src="../apps/web/public/art/categories/commerce.svg" alt="Commerce" width="46">
 
 Each operating shop earns **one coin per night**. An early Bakery can earn six coins over six nights.
 
 | Card | Design | Cost in coins | ★ Prestige |
 | --- | --- | ---: | ---: |
-| <img src="../apps/web/public/art/designs/fruitStand.svg" alt="" width="90"> | Fruit stand | 2 | 1 |
-| <img src="../apps/web/public/art/designs/bakery.svg" alt="" width="90"> | Bakery | 3 | 2 |
-| <img src="../apps/web/public/art/designs/bar.svg" alt="" width="90"> | Corner bar | 4 | 3 |
-| <img src="../apps/web/public/art/designs/grocery.svg" alt="" width="90"> | Grocery store | 5 | 4 |
-| <img src="../apps/web/public/art/designs/market.svg" alt="" width="90"> | Municipal market | 6 | 5 |
+| <img src="../apps/web/public/art/designs/fruitStand.svg" alt="Fruit stand" width="90"> | Fruit stand | 2 | 1 |
+| <img src="../apps/web/public/art/designs/bakery.svg" alt="Bakery" width="90"> | Bakery | 3 | 2 |
+| <img src="../apps/web/public/art/designs/bar.svg" alt="Corner bar" width="90"> | Corner bar | 4 | 3 |
+| <img src="../apps/web/public/art/designs/grocery.svg" alt="Grocery store" width="90"> | Grocery store | 5 | 4 |
+| <img src="../apps/web/public/art/designs/market.svg" alt="Municipal market" width="90"> | Municipal market | 6 | 5 |
 
 ### Infrastructure
 
-<img src="../apps/web/public/art/categories/infrastructure.svg" alt="" width="46">
+<img src="../apps/web/public/art/categories/infrastructure.svg" alt="Infrastructure" width="46">
 
 These buildings earn no regular income. Each scores its full listed price, even when the Contractor pays less.
 
 | Card | Design | Cost in coins | ★ Prestige |
 | --- | --- | ---: | ---: |
-| <img src="../apps/web/public/art/designs/busStop.svg" alt="" width="90"> | Bus stop | 2 | 2 |
-| <img src="../apps/web/public/art/designs/footbridge.svg" alt="" width="90"> | Footbridge | 3 | 3 |
-| <img src="../apps/web/public/art/designs/bridge.svg" alt="" width="90"> | Bridge | 4 | 4 |
-| <img src="../apps/web/public/art/designs/station.svg" alt="" width="90"> | Bus terminal | 5 | 5 |
-| <img src="../apps/web/public/art/designs/reservoir.svg" alt="" width="90"> | Reservoir | 6 | 6 |
+| <img src="../apps/web/public/art/designs/busStop.svg" alt="Bus stop" width="90"> | Bus stop | 2 | 2 |
+| <img src="../apps/web/public/art/designs/footbridge.svg" alt="Footbridge" width="90"> | Footbridge | 3 | 3 |
+| <img src="../apps/web/public/art/designs/bridge.svg" alt="Bridge" width="90"> | Bridge | 4 | 4 |
+| <img src="../apps/web/public/art/designs/station.svg" alt="Bus terminal" width="90"> | Bus terminal | 5 | 5 |
+| <img src="../apps/web/public/art/designs/reservoir.svg" alt="Reservoir" width="90"> | Reservoir | 6 | 6 |
 
 ### Entertainment
 
-<img src="../apps/web/public/art/categories/entertainment.svg" alt="" width="46">
+<img src="../apps/web/public/art/categories/entertainment.svg" alt="Entertainment" width="46">
 
 These venues earn no regular income. An opening Bandstand is the cheapest way to qualify for the Tutorial festival.
 
 | Card | Design | Cost in coins | ★ Prestige |
 | --- | --- | ---: | ---: |
-| <img src="../apps/web/public/art/designs/bandstand.svg" alt="" width="90"> | Bandstand | 2 | 2 |
-| <img src="../apps/web/public/art/designs/court.svg" alt="" width="90"> | Sports court | 3 | 3 |
-| <img src="../apps/web/public/art/designs/danceHall.svg" alt="" width="90"> | Dance hall | 4 | 4 |
-| <img src="../apps/web/public/art/designs/cinema.svg" alt="" width="90"> | Movie theater | 5 | 5 |
-| <img src="../apps/web/public/art/designs/stadium.svg" alt="" width="90"> | Stadium | 6 | 6 |
+| <img src="../apps/web/public/art/designs/bandstand.svg" alt="Bandstand" width="90"> | Bandstand | 2 | 2 |
+| <img src="../apps/web/public/art/designs/court.svg" alt="Sports court" width="90"> | Sports court | 3 | 3 |
+| <img src="../apps/web/public/art/designs/danceHall.svg" alt="Dance hall" width="90"> | Dance hall | 4 | 4 |
+| <img src="../apps/web/public/art/designs/cinema.svg" alt="Movie theater" width="90"> | Movie theater | 5 | 5 |
+| <img src="../apps/web/public/art/designs/stadium.svg" alt="Stadium" width="90"> | Stadium | 6 | 6 |
 
 ### Underworld
 
-<img src="../apps/web/public/art/categories/underworld.svg" alt="" width="46">
+<img src="../apps/web/public/art/categories/underworld.svg" alt="Underworld" width="46">
 
 Each operating business earns **two coins and one evidence token per night**. Two of them earn four coins and two tokens every night they both operate.
 
 | Card | Design | Cost in coins | ★ Prestige |
 | --- | --- | ---: | ---: |
-| <img src="../apps/web/public/art/designs/bettingDen.svg" alt="" width="90"> | Betting den | 2 | 1 |
-| <img src="../apps/web/public/art/designs/speakeasy.svg" alt="" width="90"> | Speakeasy | 3 | 2 |
-| <img src="../apps/web/public/art/designs/bingo.svg" alt="" width="90"> | Illegal bingo hall | 4 | 3 |
-| <img src="../apps/web/public/art/designs/warehouse.svg" alt="" width="90"> | Smuggler’s warehouse | 5 | 4 |
-| <img src="../apps/web/public/art/designs/casino.svg" alt="" width="90"> | Underground casino | 6 | 5 |
+| <img src="../apps/web/public/art/designs/bettingDen.svg" alt="Betting den" width="90"> | Betting den | 2 | 1 |
+| <img src="../apps/web/public/art/designs/speakeasy.svg" alt="Speakeasy" width="90"> | Speakeasy | 3 | 2 |
+| <img src="../apps/web/public/art/designs/bingo.svg" alt="Illegal bingo hall" width="90"> | Illegal bingo hall | 4 | 3 |
+| <img src="../apps/web/public/art/designs/warehouse.svg" alt="Smuggler’s warehouse" width="90"> | Smuggler’s warehouse | 5 | 4 |
+| <img src="../apps/web/public/art/designs/casino.svg" alt="Underground casino" width="90"> | Underground casino | 6 | 5 |
 
 ### Culture
 
-<img src="../apps/web/public/art/categories/culture.svg" alt="" width="46">
+<img src="../apps/web/public/art/categories/culture.svg" alt="Culture" width="46">
 
 These buildings earn no regular income. A Mural adds a new category cheaply if you have no Culture buildings.
 
 | Card | Design | Cost in coins | ★ Prestige |
 | --- | --- | ---: | ---: |
-| <img src="../apps/web/public/art/designs/mural.svg" alt="" width="90"> | Mural | 2 | 2 |
-| <img src="../apps/web/public/art/designs/studio.svg" alt="" width="90"> | Art studio | 3 | 3 |
-| <img src="../apps/web/public/art/designs/library.svg" alt="" width="90"> | Library | 4 | 4 |
-| <img src="../apps/web/public/art/designs/theater.svg" alt="" width="90"> | Playhouse | 5 | 5 |
-| <img src="../apps/web/public/art/designs/museum.svg" alt="" width="90"> | Museum | 6 | 6 |
+| <img src="../apps/web/public/art/designs/mural.svg" alt="Mural" width="90"> | Mural | 2 | 2 |
+| <img src="../apps/web/public/art/designs/studio.svg" alt="Art studio" width="90"> | Art studio | 3 | 3 |
+| <img src="../apps/web/public/art/designs/library.svg" alt="Library" width="90"> | Library | 4 | 4 |
+| <img src="../apps/web/public/art/designs/theater.svg" alt="Playhouse" width="90"> | Playhouse | 5 | 5 |
+| <img src="../apps/web/public/art/designs/museum.svg" alt="Museum" width="90"> | Museum | 6 | 6 |
 
 ### Services
 
-<img src="../apps/web/public/art/categories/services.svg" alt="" width="46">
+<img src="../apps/web/public/art/categories/services.svg" alt="Services" width="46">
 
 These buildings earn no regular income. A Hospital can add seven points in one move if it is your first Services building.
 
 | Card | Design | Cost in coins | ★ Prestige |
 | --- | --- | ---: | ---: |
-| <img src="../apps/web/public/art/designs/repairShop.svg" alt="" width="90"> | Bike repair shop | 2 | 2 |
-| <img src="../apps/web/public/art/designs/postOffice.svg" alt="" width="90"> | Post office | 3 | 3 |
-| <img src="../apps/web/public/art/designs/clinic.svg" alt="" width="90"> | Health clinic | 4 | 4 |
-| <img src="../apps/web/public/art/designs/school.svg" alt="" width="90"> | School | 5 | 5 |
-| <img src="../apps/web/public/art/designs/hospital.svg" alt="" width="90"> | Hospital | 6 | 6 |
+| <img src="../apps/web/public/art/designs/repairShop.svg" alt="Bike repair shop" width="90"> | Bike repair shop | 2 | 2 |
+| <img src="../apps/web/public/art/designs/postOffice.svg" alt="Post office" width="90"> | Post office | 3 | 3 |
+| <img src="../apps/web/public/art/designs/clinic.svg" alt="Health clinic" width="90"> | Health clinic | 4 | 4 |
+| <img src="../apps/web/public/art/designs/school.svg" alt="School" width="90"> | School | 5 | 5 |
+| <img src="../apps/web/public/art/designs/hospital.svg" alt="Hospital" width="90"> | Hospital | 6 | 6 |
 
 ## Read all 15 headlines
 
@@ -288,12 +288,12 @@ An older building or a new one counts. Have at least one operating building in t
 
 | News | Headline | Category |
 | --- | --- | --- |
-| <img src="../apps/web/public/art/events/festaJunina.svg" alt="" width="90"> | June festival fills the square | Entertainment |
-| <img src="../apps/web/public/art/events/payday.svg" alt="" width="90"> | Payday brings out shoppers | Commerce |
-| <img src="../apps/web/public/art/events/holiday.svg" alt="" width="90"> | Holiday traffic breaks records | Infrastructure |
-| <img src="../apps/web/public/art/events/blackout.svg" alt="" width="90"> | Blackout keeps inspectors home | Underworld |
-| <img src="../apps/web/public/art/events/tourists.svg" alt="" width="90"> | Tour buses roll into town | Culture |
-| <img src="../apps/web/public/art/events/rush.svg" alt="" width="90"> | Queues start before dawn | Services |
+| <img src="../apps/web/public/art/events/festaJunina.svg" alt="June festival fills the square" width="90"> | June festival fills the square | Entertainment |
+| <img src="../apps/web/public/art/events/payday.svg" alt="Payday brings out shoppers" width="90"> | Payday brings out shoppers | Commerce |
+| <img src="../apps/web/public/art/events/holiday.svg" alt="Holiday traffic breaks records" width="90"> | Holiday traffic breaks records | Infrastructure |
+| <img src="../apps/web/public/art/events/blackout.svg" alt="Blackout keeps inspectors home" width="90"> | Blackout keeps inspectors home | Underworld |
+| <img src="../apps/web/public/art/events/tourists.svg" alt="Tour buses roll into town" width="90"> | Tour buses roll into town | Culture |
+| <img src="../apps/web/public/art/events/rush.svg" alt="Queues start before dawn" width="90"> | Queues start before dawn | Services |
 
 ### Build this round
 
@@ -301,12 +301,12 @@ Your new building must be in the indicated category and still operating tonight.
 
 | News | Headline | Category |
 | --- | --- | --- |
-| <img src="../apps/web/public/art/events/fair.svg" alt="" width="90"> | Funfair seeks new attractions | Entertainment |
-| <img src="../apps/web/public/art/events/ribbons.svg" alt="" width="90"> | Mayor cuts five ribbons before lunch | Commerce |
-| <img src="../apps/web/public/art/events/detour.svg" alt="" width="90"> | New routes dodge potholes | Infrastructure |
-| <img src="../apps/web/public/art/events/loophole.svg" alt="" width="90"> | Printing error leaves loophole | Underworld |
-| <img src="../apps/web/public/art/events/grants.svg" alt="" width="90"> | Artists win new grants | Culture |
-| <img src="../apps/web/public/art/events/expansion.svg" alt="" width="90"> | New facilities ease queues | Services |
+| <img src="../apps/web/public/art/events/fair.svg" alt="Funfair seeks new attractions" width="90"> | Funfair seeks new attractions | Entertainment |
+| <img src="../apps/web/public/art/events/ribbons.svg" alt="Mayor cuts five ribbons before lunch" width="90"> | Mayor cuts five ribbons before lunch | Commerce |
+| <img src="../apps/web/public/art/events/detour.svg" alt="New routes dodge potholes" width="90"> | New routes dodge potholes | Infrastructure |
+| <img src="../apps/web/public/art/events/loophole.svg" alt="Printing error leaves loophole" width="90"> | Printing error leaves loophole | Underworld |
+| <img src="../apps/web/public/art/events/grants.svg" alt="Artists win new grants" width="90"> | Artists win new grants | Culture |
+| <img src="../apps/web/public/art/events/expansion.svg" alt="New facilities ease queues" width="90"> | New facilities ease queues | Services |
 
 ### Other ways to earn
 
@@ -314,9 +314,9 @@ These three headlines look at your council vote, your whole neighborhood or your
 
 | News | Headline | Requirement |
 | --- | --- | --- |
-| <img src="../apps/web/public/art/events/mutirao.svg" alt="" width="90"> | Neighbors pitch in | Contribute one coin, even if the project fails. A bank vote alone does not count. |
-| <img src="../apps/web/public/art/events/award.svg" alt="" width="90"> | Town honors varied neighborhoods | Have operating buildings in at least three different categories. |
-| <img src="../apps/web/public/art/events/quiet.svg" alt="" width="90"> | Quiet streets earn a rebate | Build nothing this round. You may still use your power. |
+| <img src="../apps/web/public/art/events/mutirao.svg" alt="Neighbors pitch in" width="90"> | Neighbors pitch in | Contribute one coin, even if the project fails. A bank vote alone does not count. |
+| <img src="../apps/web/public/art/events/award.svg" alt="Town honors varied neighborhoods" width="90"> | Town honors varied neighborhoods | Have operating buildings in at least three different categories. |
+| <img src="../apps/web/public/art/events/quiet.svg" alt="Quiet streets earn a rebate" width="90"> | Quiet streets earn a rebate | Build nothing this round. You may still use your power. |
 
 ## Check the final score
 
