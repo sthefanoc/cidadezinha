@@ -7,21 +7,16 @@ import {
   type Action,
 } from "@cidadezinha/protocol";
 import type { TFunction } from "i18next";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import type { Socket } from "socket.io-client";
 import { useGame } from "./use-game.js";
 import { Chat } from "./chat.js";
 import "./table.css";
 
 const catalog = catalogFor("v1");
-const icons = {
-  commerce: "◈",
-  infrastructure: "▦",
-  entertainment: "★",
-  underworld: "♠",
-  culture: "✿",
-  services: "✚",
-};
+function categoryIcon(id: string) {
+  return <img className="badge" src={`/art/categories/${id}.svg`} alt="" />;
+}
 const role = (id: string | null) => catalog.roles.find((r) => r.id === id);
 const design = (id: string) =>
   catalog.designs.find((d) => d.id === id.split(":")[0]);
@@ -141,7 +136,7 @@ function Town(ctx: Context) {
                 return (
                   d && (
                     <li key={b.cardId} className={`lot ${d.category}`}>
-                      {icons[d.category]} {d.name[lang]} ·{" "}
+                      {categoryIcon(d.category)} {d.name[lang]} ·{" "}
                       {
                         catalog.categories.find((c) => c.id === d.category)
                           ?.name[lang]
@@ -163,10 +158,14 @@ function Town(ctx: Context) {
 type Choice = { action: Action; label: string };
 function Decisions({
   ctx,
+  chatOnly,
+  closeChat,
   submit,
   busy,
 }: {
   ctx: Context;
+  chatOnly: boolean;
+  closeChat: () => void;
   submit: (a: Action) => void;
   busy: boolean;
 }) {
@@ -193,20 +192,26 @@ function Decisions({
   }
   return (
     <>
-      <div className="flex gap-2">
+      <div className="tray-tabs">
         <button
           type="button"
           className="action"
-          aria-pressed={!hand}
-          onClick={() => setHand(false)}
+          aria-pressed={!chatOnly && !hand}
+          onClick={() => {
+            closeChat();
+            setHand(false);
+          }}
         >
           {t("town")}
         </button>
         <button
           type="button"
           className="action"
-          aria-pressed={hand}
-          onClick={() => setHand(true)}
+          aria-pressed={!chatOnly && hand}
+          onClick={() => {
+            closeChat();
+            setHand(true);
+          }}
         >
           {t("hand")} ({game.hand.length})
         </button>
@@ -254,6 +259,11 @@ function Decisions({
           )}
           {mine && (
             <article className="role-note">
+              <img
+                className="portrait"
+                alt=""
+                src={`/art/roles/${mine.id}.svg`}
+              />
               <h3>{mine.name[lang]}</h3>
               <p>{mine.power[lang]}</p>
               <div className="flex gap-2 flex-wrap mt-2">
@@ -283,13 +293,18 @@ function Decisions({
               return (
                 <article key={cardId} className={d.category}>
                   <span className="category">
-                    {icons[d.category]}{" "}
+                    {categoryIcon(d.category)}{" "}
                     {
                       catalog.categories.find((c) => c.id === d.category)?.name[
                         lang
                       ]
                     }
                   </span>
+                  <img
+                    className="building"
+                    alt=""
+                    src={`/art/designs/${d.id}.svg`}
+                  />
                   <h3>{d.name[lang]}</h3>
                   <p>
                     {t("coins", { count: d.cost })} · ★ {d.prestige}
@@ -335,6 +350,11 @@ function Decisions({
                         )
                       }
                     >
+                      <img
+                        className="portrait"
+                        alt=""
+                        src={`/art/roles/${r.id}.svg`}
+                      />
                       <strong>
                         {index >= 0 && `${index + 1}. `}
                         {r.name[lang]}
@@ -382,6 +402,12 @@ function Decisions({
   );
 }
 
+const phone = matchMedia("(max-width: 879px)");
+function subscribePhone(update: () => void) {
+  phone.addEventListener("change", update);
+  return () => phone.removeEventListener("change", update);
+}
+
 export function Table({ room, socket, matchId, online, t, rematch }: Props) {
   const {
     view: game,
@@ -390,6 +416,8 @@ export function Table({ room, socket, matchId, online, t, rematch }: Props) {
     refresh,
     submit,
   } = useGame(socket, matchId, online, room.guestId, room.roomId);
+  const narrow = useSyncExternalStore(subscribePhone, () => phone.matches);
+  const [chat, setChat] = useState(false);
   const [again, setAgain] = useState(false);
   const [failed, setFailed] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -431,6 +459,9 @@ export function Table({ room, socket, matchId, online, t, rematch }: Props) {
           <b>{t("today")}</b>
           <span>{t("round", { n: game.round })}</span>
         </div>
+        {news && (
+          <img className="cover" alt="" src={`/art/events/${news.id}.svg`} />
+        )}
         <h2>{news?.name[lang]}</h2>
         <p>{news?.description[lang]}</p>
       </header>
@@ -457,12 +488,29 @@ export function Table({ room, socket, matchId, online, t, rematch }: Props) {
         )}
       </section>
       {warning}
-      <div className="table-layout">
+      <div
+        className={`table-layout ${chat ? "chatting" : ""} ${finished ? "ended" : ""}`}
+      >
         <aside>
-          <Chat t={t} online={online} socket={socket} guest={room.guestId} />
+          <Chat
+            control={{ open: chat, toggle: setChat }}
+            t={t}
+            online={online}
+            socket={socket}
+            guest={room.guestId}
+          />
           <details>
             <summary>{t("rules")}</summary>
-            {["ruleText", "detailRules", "voteHint", "scoring"].map((k) => (
+            {[
+              room.match?.preset === "tutorial"
+                ? "tutorialHint"
+                : "standardHint",
+              "ruleText",
+              "detailRules",
+              "economy",
+              "voteHint",
+              "scoring",
+            ].map((k) => (
               <p className="mb-3" key={k}>
                 {t(k)}
               </p>
@@ -484,7 +532,7 @@ export function Table({ room, socket, matchId, online, t, rematch }: Props) {
             </ol>
           </details>
         </aside>
-        <div className="grid gap-4 content-start min-w-0">
+        <div className="board grid gap-4 content-start min-w-0">
           {finished ? (
             <>
               {room.guestId === room.hostId &&
@@ -523,6 +571,10 @@ export function Table({ room, socket, matchId, online, t, rematch }: Props) {
           ) : (
             <Decisions
               key={game.phaseId}
+              chatOnly={chat && narrow}
+              closeChat={() => {
+                if (narrow) setChat(false);
+              }}
               ctx={ctx}
               busy={busy}
               submit={submit}

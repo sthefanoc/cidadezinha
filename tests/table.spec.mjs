@@ -18,6 +18,7 @@ for (const seats of [3, 8])
       await browser.newPage({
         locale: "en",
         viewport: { width: 360, height: 780 },
+        reducedMotion: "reduce",
       }),
       await browser.newPage({ locale: "en" }),
     ];
@@ -52,14 +53,56 @@ for (const seats of [3, 8])
           pages.map(async (p) => {
             await expect(p.locator(".roles button")).toHaveCount(10);
             if (round === 1) {
+              await expect(p.locator(".roles img")).toHaveCount(10);
+              await expect(p.locator(".cover")).toBeVisible();
+              await expect
+                .poll(() =>
+                  p.evaluate(() =>
+                    Array.from(document.images).every(
+                      (i) => i.complete && i.naturalWidth > 0,
+                    ),
+                  ),
+                )
+                .toBe(true);
               await capture(p, "ranking");
+              if (p === pages[1]) {
+                await button(p, "Chat").click();
+                await expect(p.getByRole("log")).toBeVisible();
+                const pressed = p.locator(
+                  '.tray-tabs button[aria-pressed="true"]',
+                );
+                await expect(pressed).toHaveCount(0);
+                await p.setViewportSize({ width: 1024, height: 780 });
+                await expect(pressed).toHaveText("Town");
+                await p.setViewportSize({ width: 360, height: 780 });
+                await expect(pressed).toHaveCount(0);
+                await button(p, "Town").click();
+                await expect(pressed).toHaveText("Town");
+                await expect(p.getByRole("log")).toHaveCount(0);
+              }
               if (p === page) {
-                await button(p, "Português").click();
+                await button(p, "Português").focus();
+                await p.keyboard.press("Enter");
+                await p.getByText("Como jogar", { exact: true }).click();
+                await expect(
+                  p.getByText(/Cada comércio em funcionamento/),
+                ).toBeVisible();
+                await p.getByText("Como jogar", { exact: true }).click();
+                await p
+                  .getByText("Registro da cidade", { exact: true })
+                  .click();
+                await expect(p.locator("aside ol li").first()).toContainText(
+                  await p.locator(".gazette h2").innerText(),
+                );
+                await p
+                  .getByText("Registro da cidade", { exact: true })
+                  .click();
                 await expect(button(p, "Minha mão (3)")).toBeVisible();
                 await button(p, "English").click();
               }
               await button(p, "My hand (3)").click();
               await expect(p.locator(".cards article")).toHaveCount(3);
+              await expect(p.locator(".building")).toHaveCount(3);
               await capture(p, "hand");
               await button(p, "Town").click();
             }

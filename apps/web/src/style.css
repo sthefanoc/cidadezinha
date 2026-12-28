@@ -54,3 +54,37 @@ button:focus-visible {
   outline: 3px solid #174e88;
   outline-offset: 2px;
 }
+.panorama {
+  border-radius: 7rem 7rem 1rem 1rem;
+  border: 2px solid;
+  box-shadow: 0 5px var(--color-ink);
+  margin: 0 auto 1.7rem;
+  max-width: min(100%, 28rem);
+}
+main:has(.playing) .panorama {
+  display: none;
+}
+:focus-visible {
+  outline: 3px solid #174e88;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 599px) {
+  .panorama {
+    max-height: 8.5rem;
+    object-fit: cover;
+    margin-bottom: 1rem;
+  }
+  main:not(:has(.playing)) > div {
+    padding-top: 1rem;
+    gap: 1.2rem;
+  }
+}

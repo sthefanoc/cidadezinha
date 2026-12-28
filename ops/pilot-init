@@ -1,0 +1,35 @@
+#!/bin/sh
+# Only the bootstrap job receives the administrative connection.
+set -eu
+umask 077
+fail() { echo "Pilot initialization failed ($1)." >&2; exit 1; }
+cd /pilot
+url=${ADMIN_DATABASE_URL:-}
+unset ADMIN_DATABASE_URL
+printf '%s' "$url" | grep -Eq '^postgres(ql)?://[a-zA-Z0-9_]+:[a-zA-Z0-9._~-]+@[a-zA-Z0-9.-]+:[0-9]+/[a-zA-Z0-9_]+$' || fail connection
+case "$url" in *'
+'*) fail connection ;; esac
+auth=${url#*://}
+server=${auth#*@}
+export PGUSER=${auth%%:*} PGHOST=${server%%:*} PGDATABASE=${server#*/}
+port=${server#*:}
+secret=${auth#*:}
+export PGPASSWORD=${secret%@*} PGPORT=${port%/*} PGCONNECT_TIMEOUT=8
+unset url auth secret
+case "$PGDATABASE" in postgres|template0|template1) fail database ;; esac
+case "${APP_PASSWORD:-}" in ''|*[!a-zA-Z0-9._~-]*) fail password ;; esac
+[ "${#APP_PASSWORD}" -ge 32 ] || fail password
+
+# Keep the migration, role creation and grants in one transaction.
+work=$(mktemp -d)
+trap 'rm -f "$work/foundation.sql"; rmdir "$work"' EXIT
+[ "$(head -n 1 001_foundation.sql)" = 'BEGIN;' ] || fail migration
+[ "$(tail -n 1 001_foundation.sql)" = 'COMMIT;' ] || fail migration
+sed '1d;$d' 001_foundation.sql >"$work/foundation.sql"
+# psql's password prompt reads stdin in this non-interactive container.
+# Only a SCRAM verifier crosses the wire when creating the login.
+printf '%s\n%s\n' "$APP_PASSWORD" "$APP_PASSWORD" |
+  psql -X -w -q -v ON_ERROR_STOP=1 -v foundation="$work/foundation.sql" -f pilot.sql >/dev/null 2>&1 || fail schema
+PGUSER=cz_app PGPASSWORD=$APP_PASSWORD psql -X -w -v ON_ERROR_STOP=1 \
+  -c 'SELECT id FROM public.guests LIMIT 0' >/dev/null 2>&1 || fail login
+echo "Pilot migration 001 and application access verified."

@@ -1,0 +1,392 @@
+[
+  {
+    "id": "categories/commerce",
+    "source": "/art/categories/commerce.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "categories/infrastructure",
+    "source": "/art/categories/infrastructure.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "categories/entertainment",
+    "source": "/art/categories/entertainment.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "categories/underworld",
+    "source": "/art/categories/underworld.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "categories/culture",
+    "source": "/art/categories/culture.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "categories/services",
+    "source": "/art/categories/services.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "roles/mayor",
+    "source": "/art/roles/mayor.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "roles/councilor",
+    "source": "/art/roles/councilor.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "roles/policeChief",
+    "source": "/art/roles/policeChief.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "roles/judge",
+    "source": "/art/roles/judge.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "roles/banker",
+    "source": "/art/roles/banker.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "roles/contractor",
+    "source": "/art/roles/contractor.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "roles/journalist",
+    "source": "/art/roles/journalist.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "roles/barOwner",
+    "source": "/art/roles/barOwner.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "roles/crimeBoss",
+    "source": "/art/roles/crimeBoss.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "roles/smuggler",
+    "source": "/art/roles/smuggler.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/fruitStand",
+    "source": "/art/designs/fruitStand.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/bakery",
+    "source": "/art/designs/bakery.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/bar",
+    "source": "/art/designs/bar.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/grocery",
+    "source": "/art/designs/grocery.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/market",
+    "source": "/art/designs/market.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/busStop",
+    "source": "/art/designs/busStop.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/footbridge",
+    "source": "/art/designs/footbridge.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/bridge",
+    "source": "/art/designs/bridge.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/station",
+    "source": "/art/designs/station.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/reservoir",
+    "source": "/art/designs/reservoir.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/bandstand",
+    "source": "/art/designs/bandstand.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/court",
+    "source": "/art/designs/court.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/danceHall",
+    "source": "/art/designs/danceHall.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/cinema",
+    "source": "/art/designs/cinema.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/stadium",
+    "source": "/art/designs/stadium.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/bettingDen",
+    "source": "/art/designs/bettingDen.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/speakeasy",
+    "source": "/art/designs/speakeasy.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/bingo",
+    "source": "/art/designs/bingo.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/warehouse",
+    "source": "/art/designs/warehouse.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/casino",
+    "source": "/art/designs/casino.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/mural",
+    "source": "/art/designs/mural.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/studio",
+    "source": "/art/designs/studio.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/library",
+    "source": "/art/designs/library.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/theater",
+    "source": "/art/designs/theater.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/museum",
+    "source": "/art/designs/museum.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/repairShop",
+    "source": "/art/designs/repairShop.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/postOffice",
+    "source": "/art/designs/postOffice.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/clinic",
+    "source": "/art/designs/clinic.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/school",
+    "source": "/art/designs/school.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "designs/hospital",
+    "source": "/art/designs/hospital.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "events/festaJunina",
+    "source": "/art/events/festaJunina.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "events/payday",
+    "source": "/art/events/payday.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "events/holiday",
+    "source": "/art/events/holiday.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "events/blackout",
+    "source": "/art/events/blackout.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "events/tourists",
+    "source": "/art/events/tourists.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "events/rush",
+    "source": "/art/events/rush.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "events/fair",
+    "source": "/art/events/fair.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "events/ribbons",
+    "source": "/art/events/ribbons.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "events/detour",
+    "source": "/art/events/detour.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "events/loophole",
+    "source": "/art/events/loophole.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "events/grants",
+    "source": "/art/events/grants.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "events/expansion",
+    "source": "/art/events/expansion.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "events/mutirao",
+    "source": "/art/events/mutirao.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "events/award",
+    "source": "/art/events/award.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "events/quiet",
+    "source": "/art/events/quiet.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "town",
+    "source": "/art/town.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "roleBack",
+    "source": "/art/roleBack.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "eventBack",
+    "source": "/art/eventBack.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  },
+  {
+    "id": "developmentBack",
+    "source": "/art/developmentBack.svg",
+    "creator": "Codex for Cidadezinha",
+    "license": "Project use only, no third-party assets"
+  }
+]
